@@ -478,7 +478,7 @@ footer .logo{font-size:17px;color:var(--ink)}
 
 <nav><div class="wrap">
   <a class="logo" href="#top" aria-label="BONDA 홈"><span class="wm">BONDA<small>본다</small></span></a>
-  <div class="links"><a href="#who">상황별 안내</a><a href="#pricing">가격</a><a href="#portfolio">포트폴리오</a><a href="#reviews">고객 후기</a><a href="#process">진행 방식</a><a href="#about">소개</a></div>
+  <div class="links"><a href="#who">상황별 안내</a><a href="#pricing">가격</a><a href="#portfolio">포트폴리오</a><a href="#reviews">고객 후기</a><a href="#process">진행 방식</a></div>
   <a class="btn kk navk" href="#" data-kakao hidden>카카오톡 문의</a><a class="btn p" href="#request">무료 상담</a>
 </div></nav>
 
@@ -488,7 +488,6 @@ footer .logo{font-size:17px;color:var(--ink)}
     <h1>만들고 싶은 서비스,<br><em>진짜로 오픈</em>하게<br>해 드립니다</h1>
     <p class="lead">기획 · 디자인 · 개발 · 배포까지, 한 사람이 끝까지 책임집니다.</p>
     <div class="cta"><a class="btn p" href="#request">무료 상담 받기</a><a class="btn g" href="#cases">작업 사례 보기</a></div>
-    <a class="ceo" href="#about"><img src="img/me_bonda2.jpg" alt="대표 최예진"><span><b>대표 최예진</b>이 직접 상담하고, 오픈까지 맡습니다</span></a>
     <div class="facts">
       <div><b>17건</b><span>실제 프로젝트</span></div>
       <div><b>5.0</b><span>클라이언트 평점</span></div>
@@ -623,21 +622,6 @@ footer .logo{font-size:17px;color:var(--ink)}
 
 
 
-<section class="band about" id="about"><div class="wrap">
-  <div class="photo"><img src="img/me_bonda2.jpg" alt="BONDA 대표 최예진"></div>
-  <div>
-    <h2>최예진</h2>
-    <div class="role">BONDA 대표 · 서비스 기획 · UX/UI</div>
-    <p class="lead">IT 에이전시 PM으로 시작해 매칭 플랫폼, B2B SaaS, 사내 정산 시스템까지 실제 프로젝트 17건을 기획했습니다. 지금은 기획한 서비스를 직접 만들어 오픈까지 책임집니다.</p>
-    <div class="aw"><b>5일→2일</b><span>사내 정산 시스템 전환으로 월 정산 기간 단축</span></div>
-  </div>
-  <ul class="tl">
-    <li><time>2025 –</time><span>BONDA 대표</span></li>
-    <li><time>2024.07 –</time><span>프리랜서 서비스 기획 · UX/UI</span></li>
-    <li><time>2024</time><span>AI 프로필 서비스 기획 리드<small>신규 서비스 채택</small></span></li>
-    <li><time>2021.08 – 2023.08</time><span>IT 에이전시 서비스 기획 PM</span></li>
-  </ul>
-</div></section>
 
 <section class="band" id="faq" style="padding-top:0"><div class="wrap">
   <h2>자주 묻는 질문</h2>
@@ -693,7 +677,7 @@ footer .logo{font-size:17px;color:var(--ink)}
 const EMAIL='bonda.contact@gmail.com';
 /* ▼ 공개 전에 채워 주세요. 비어 있으면 화면에 나타나지 않습니다. */
 const KAKAO='https://open.kakao.com/o/sEX1ZtZi';            /* 카카오톡 오픈채팅 링크 예) https://open.kakao.com/o/xxxx */
-const BIZ={name:'BONDA(본다)',ceo:'최예진',regno:'',addr:'',tel:''}; /* regno: 사업자등록번호 */
+const BIZ={name:'BONDA(본다)',ceo:'',regno:'',addr:'',tel:''}; /* regno: 사업자등록번호 */
 /* ▲ */
 document.querySelectorAll('[data-kakao]').forEach(a=>{if(KAKAO){a.hidden=false;a.href=KAKAO;a.target='_blank';a.rel='noopener'}});
 if(KAKAO){const n=document.querySelector('[data-nokakao]');if(n)n.hidden=true}
