@@ -481,16 +481,15 @@ footer .logo{font-size:17px;color:var(--ink)}
  body{padding-bottom:76px}
 }
 /* 언어 선택 (KO / EN / 中文) */
-nav .lang{display:flex;align-items:center;gap:2px;padding:3px;margin-left:8px;border:1px solid var(--line);border-radius:999px;background:var(--soft);flex:none}
+nav .lang{display:flex;align-items:center;gap:2px;padding:3px;margin-left:12px;border:1px solid var(--line);border-radius:999px;background:var(--soft);flex:none}
 nav .lang svg{width:16px;height:16px;margin:0 4px 0 8px;color:var(--sub);flex:none}
-nav .lang button{font:inherit;font-size:14px;font-weight:700;min-height:36px;min-width:44px;padding:0 12px;border:0;border-radius:999px;background:none;color:var(--sub);cursor:pointer}
+nav .lang button{font:inherit;font-size:13px;font-weight:700;min-height:32px;min-width:40px;padding:0 10px;border:0;border-radius:999px;background:none;color:var(--sub);cursor:pointer}
 nav .lang button[aria-pressed=true]{background:var(--card);color:var(--ink);box-shadow:0 1px 4px rgba(0,0,0,.12)}
-nav .links a{flex:none}
-@media(max-width:1240px){nav .lang svg{display:none}.navk{display:none!important}}
-@media(max-width:1100px){nav .links a{padding:10px 8px}}
-@media(max-width:920px){nav .links{display:none}nav .lang{margin-left:auto}}
-@media(max-width:1060px){html[lang=en] nav .links{display:none}html[lang=en] nav .lang{margin-left:auto}}
-@media(max-width:860px){nav .lang~.btn{margin-left:8px}}
+nav .links,nav .links a,nav .logo,nav .btn{flex:none}
+/* 메뉴가 한 줄에 안 들어가면(언어 · 글꼴과 무관하게) 메뉴 링크를 숨김 — 아래 스크립트가 nav에 .tight를 붙임 */
+nav.tight .links{display:none}nav.tight .lang{margin-left:auto}
+@media(max-width:860px){nav .lang{margin-left:auto}}
+nav .lang~.btn{margin-left:8px}
 @media(max-width:560px){nav .lang~.btn.p{display:none}nav .lang button{min-width:40px;padding:0 10px}}
 :root:lang(zh-Hans) body{font-family:"Noto Sans SC","Noto Sans KR",system-ui,sans-serif;word-break:normal}
 html:not([lang=ko]) .ko-only{display:none}
@@ -504,9 +503,9 @@ html[lang=en] .krnote [lang=zh-Hans],html[lang=zh-Hans] .krnote [lang=en]{displa
 
 <nav><div class="wrap">
   <a class="logo" href="#top" aria-label="BONDA 홈"><span class="wm">BONDA<small>본다</small></span></a>
-  <div class="links"><a href="#who">상황별 안내</a><a href="global/" class="gl-nav">해외 브랜드<small>Global</small></a><a href="#pricing">가격</a><a href="#portfolio">포트폴리오</a><a href="#reviews">고객 후기</a><a href="#process">진행 방식</a></div>
-  <div class="lang" role="group" aria-label="Language"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z"/></svg><button type="button" data-l="ko" aria-pressed="true" lang="ko">KO</button><button type="button" data-l="en" aria-pressed="false" lang="en">EN</button><button type="button" data-l="zh" aria-pressed="false" lang="zh-Hans">中文</button></div>
-  <a class="btn kk navk" href="#" data-kakao hidden>카카오톡 문의</a><a class="btn p" href="#request">무료 상담</a>
+  <div class="links"><a href="#who">상황별 안내</a><a href="#pricing">가격</a><a href="#portfolio">포트폴리오</a><a href="#process">진행 방식</a><a href="global/" class="gl-nav">해외 브랜드<small>Global</small></a></div>
+  <div class="lang" role="group" aria-label="Language"><button type="button" data-l="ko" aria-pressed="true" lang="ko">KO</button><button type="button" data-l="en" aria-pressed="false" lang="en">EN</button><button type="button" data-l="zh" aria-pressed="false" lang="zh-Hans">中文</button></div>
+  <a class="btn p" href="#request">무료 상담</a>
 </div></nav>
 
 <header class="band hero" id="top"><div class="wrap">
@@ -652,7 +651,7 @@ html[lang=en] .krnote [lang=zh-Hans],html[lang=zh-Hans] .krnote [lang=en]{displa
 
 
 
-<section class="band" id="faq" style="padding-top:0"><div class="wrap">
+<section class="band" id="faq"><div class="wrap">
   <h2>자주 묻는 질문</h2>
   <div class="faq">
     <details><summary>개발을 몰라도 맡길 수 있나요?</summary><p>네. 결정하실 것만 쉬운 말로 여쭤보고, 매주 화면으로 보여드립니다.</p></details>
@@ -912,7 +911,10 @@ document.addEventListener('DOMContentLoaded',()=>{
   set(L);
   new MutationObserver(rs=>{if(L==='ko')return;rs.forEach(r=>{if(r.type==='characterData')walk(r.target);else r.addedNodes.forEach(walk)})})
     .observe(document.body,{childList:true,subtree:true,characterData:true});
-  document.querySelector('nav .lang').addEventListener('click',e=>{const b=e.target.closest('button');if(b)set(b.dataset.l,true)});
+  document.querySelector('nav .lang').addEventListener('click',e=>{const b=e.target.closest('button');if(b){set(b.dataset.l,true);fit()}});
+  const nv=document.querySelector('nav'),nw=nv.querySelector('.wrap');
+  const fit=()=>{nv.classList.remove('tight');if(nw.scrollWidth>nw.clientWidth+1)nv.classList.add('tight')};
+  fit();addEventListener('resize',fit);document.fonts&&document.fonts.ready.then(fit);
 });
 return {tr,lang:()=>L,p:(ko,en,zh)=>({ko,en,zh})[L]};
 })();
