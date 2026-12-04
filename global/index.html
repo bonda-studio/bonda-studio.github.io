@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Korea Launch 웹 패키지 · BONDA</title>
+<meta name="description" content="해외 브랜드 · 외국인 창업자의 한국 진출 웹 패키지. 브랜드 홈페이지 99만 원 ~, 한국형 쇼핑몰 249만 원 ~, 월 운영 19만 원 ~, 올인원 490만 원 ~. 한 · 영 · 중 직접 소통.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&family=Noto+Sans+SC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+/* BONDA 메인과 같은 토큰 · 타입 · 버튼 */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#121212);--ink:light-dark(#151515,#f2f0ed);--sub:light-dark(#5b5b5b,#b0aca6);
+--line:light-dark(#e6e3df,#2c2a28);--soft:light-dark(#f6f4f1,#1b1a19);--red:#4B4EFC;--redt:light-dark(#3B3EE0,#9EA0FF);
+--card:light-dark(#ffffff,#1a1918);--dark:#151515;--tint:light-dark(#EEEEFF,#1d1d3a);
+--ff:"Noto Sans KR","Noto Sans SC",system-ui,sans-serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root:lang(zh-Hans){--ff:"Noto Sans SC","Noto Sans KR",system-ui,sans-serif}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 var(--ff);overflow-x:clip;word-break:keep-all}
+:root:lang(en) body{word-break:normal}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding:clamp(56px,8vw,104px) max(5vw,16px)}
+h1,h2,h3{margin:0;line-height:1.2;text-wrap:balance}
+h2{font-size:clamp(26px,3.2vw,38px);font-weight:900;letter-spacing:-.025em}
+h3{font-size:18px;font-weight:700}
+.lead{color:var(--sub);font-size:17px;max-width:640px;margin:14px 0 0}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border-radius:999px;font-weight:700;font-size:16px;line-height:1.2;font-family:inherit;text-decoration:none;border:1.5px solid transparent;cursor:pointer;text-align:center}
+.btn.p{background:var(--red);color:#fff}.btn.p:hover{background:#3739D9}
+.btn.g{border-color:var(--line);color:var(--ink);background:var(--card)}.btn.g:hover{border-color:var(--ink)}
+.btn.kk{background:#FEE500;color:#191919}
+:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+.chk{margin:0;padding:0;list-style:none;display:grid;gap:7px;font-size:15px}
+.chk li{display:grid;grid-template-columns:18px minmax(0,1fr);gap:6px}
+.chk li::before{content:"✓";color:var(--red);font-weight:900}
+
+/* 상단 바 — 오른쪽 위 언어 선택 */
+nav{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:12px;padding:10px max(5vw,16px)}
+.logo{text-decoration:none;display:flex;align-items:baseline;gap:6px;white-space:nowrap;font-weight:900;font-size:19px;letter-spacing:.04em}
+.logo small{font-size:12px;font-weight:700;letter-spacing:0;color:var(--sub)}
+.logo .tag{font-size:12px;font-weight:900;letter-spacing:.06em;color:#fff;background:var(--red);padding:3px 8px;border-radius:999px;align-self:center}
+.navl{display:flex;gap:2px;margin-left:16px}
+.navl a{text-decoration:none;font-size:15px;color:var(--sub);padding:10px 12px;border-radius:8px;white-space:nowrap}
+.navl a:hover{color:var(--ink);background:var(--soft)}
+.lang{margin-left:auto;display:flex;align-items:center;gap:2px;padding:3px;border:1px solid var(--line);border-radius:999px;background:var(--soft)}
+.lang svg{width:16px;height:16px;margin:0 4px 0 8px;color:var(--sub);flex:none}
+.lang button{font:inherit;font-size:14px;font-weight:700;min-height:36px;min-width:44px;padding:0 12px;border:0;border-radius:999px;background:none;color:var(--sub);cursor:pointer}
+.lang button[aria-pressed=true]{background:var(--card);color:var(--ink);box-shadow:0 1px 4px rgba(0,0,0,.12)}
+nav .btn{min-height:42px;padding:0 18px;font-size:15px;white-space:nowrap}
+@media(max-width:1080px){.navl{display:none}}
+@media(max-width:640px){nav .btn{display:none}.logo .tag{display:none}.lang svg{display:none}.lang button{min-width:40px;padding:0 10px}}
+
+/* 히어로 */
+.hero{border-bottom:1px solid var(--line)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(28px,4vw,64px);align-items:center}
+.eye{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center;font-size:13px;font-weight:900;letter-spacing:.06em;color:var(--redt);margin-bottom:16px}
+.eye span{letter-spacing:0;font-weight:500;color:var(--sub)}
+.hero h1{font-size:clamp(34px,4.6vw,54px);font-weight:900;letter-spacing:-.035em;line-height:1.14}
+.hero h1 em{font-style:normal;color:var(--redt)}
+.hero .cta{display:flex;gap:10px;flex-wrap:wrap;margin-top:28px}
+.facts{display:flex;flex-wrap:wrap;gap:8px;margin-top:28px;padding:0;list-style:none}
+.facts li{font-size:14px;font-weight:700;padding:6px 12px;border-radius:999px;background:var(--tint);color:var(--redt)}
+.rm{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:24px;box-shadow:0 30px 60px -36px rgba(0,0,0,.35)}
+.rm>b{display:block;font-size:15px;color:var(--sub);font-weight:500;margin-bottom:6px}
+.rm ol{list-style:none;margin:0;padding:0}
+.rm li{display:grid;grid-template-columns:64px minmax(0,1fr);gap:4px 12px;padding:14px 0;border-top:1px solid var(--line)}
+.rm li:first-child{border-top:0}
+.rm small{grid-row:span 2;font-size:12px;font-weight:900;color:var(--redt);letter-spacing:.04em;padding-top:3px}
+.rm strong{font-size:17px}
+.rm span{font-size:14px;color:var(--sub)}
+@media(max-width:900px){.hero .wrap{grid-template-columns:minmax(0,1fr)}}
+
+/* 3가지 · 비교 */
+.cc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:28px}
+.cc article{border:1px solid var(--line);border-radius:18px;padding:26px;background:var(--card)}
+.cc em{font-style:normal;font-weight:700;font-size:14px;color:var(--redt)}
+.cc h3{margin:10px 0;font-size:20px}
+.cc p{margin:0;color:var(--sub);font-size:15.5px}
+.vs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:16px}
+.vs>div{border-radius:18px;padding:22px 24px}
+.vs small{font-size:13px;font-weight:900}
+.vs ul{margin:10px 0 0;padding:0;list-style:none;display:grid;gap:8px;font-size:15.5px}
+.vs li{display:grid;grid-template-columns:18px minmax(0,1fr);gap:6px}
+.vs .no{background:var(--soft);color:var(--sub)}.vs .no li::before{content:"×";font-weight:900}
+.vs .yes{background:var(--tint)}.vs .yes small{color:var(--redt)}.vs .yes li::before{content:"✓";color:var(--red);font-weight:900}
+@media(max-width:900px){.cc{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:700px){.vs{grid-template-columns:minmax(0,1fr)}}
+
+/* 패키지 */
+.soft{background:var(--soft)}
+.pk{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:32px;align-items:stretch}
+.pc{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:26px;display:flex;flex-direction:column;gap:12px}
+.pc.rec{border:2px solid var(--red);box-shadow:0 24px 50px -30px rgba(75,78,252,.5)}
+.pc .no{font-size:12.5px;font-weight:900;letter-spacing:.06em;color:var(--sub);display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.badge{background:var(--red);color:#fff;font-weight:700;font-size:12px;letter-spacing:0;padding:3px 9px;border-radius:999px}
+.pc h3{font-size:20px}
+.pc .s{font-size:14.5px;color:var(--sub);margin-top:-4px}
+.pc .pr{font-size:clamp(28px,2.8vw,34px);font-weight:900;letter-spacing:-.02em;line-height:1.1}
+.pc.rec .pr{color:var(--redt)}
+.pc .pn{font-size:13px;color:var(--sub);margin-top:-6px}
+.pc .for{margin-top:auto;font-size:13.5px;background:var(--soft);border-radius:10px;padding:10px 12px;color:var(--sub)}
+.pc .more{font-size:13px;color:var(--redt);font-weight:700}
+.pc .btn{width:100%}
+.allin{margin-top:16px;background:var(--dark);color:#f2f0ed;border-radius:22px;padding:clamp(24px,3.5vw,40px);display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(20px,3vw,48px);align-items:center}
+.allin .k{font-size:12.5px;font-weight:900;letter-spacing:.06em;color:#9EA0FF}
+.allin h3{font-size:clamp(22px,2.4vw,28px);font-weight:900;margin:8px 0}
+.allin p{margin:0;color:#bdb8b1;font-size:15px}
+.allin .pr{font-size:clamp(32px,3.4vw,42px);font-weight:900;margin-top:16px;line-height:1.1}
+.allin .pn{font-size:13px;color:#9a958e;margin-top:4px}
+.allin .btn{margin-top:20px;background:#fff;color:var(--red)}
+.allin .chk{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 16px}
+.allin .chk li::before{color:#9EA0FF}
+@media(max-width:960px){.pk{grid-template-columns:minmax(0,1fr)}.allin{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:520px){.allin .chk{grid-template-columns:minmax(0,1fr)}}
+
+/* 체크리스트 */
+.ck{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:28px}
+.ck>div{border:1px solid var(--line);border-radius:18px;padding:22px 24px;background:var(--card)}
+.ck b{font-size:18px}
+.ck ul{margin:14px 0 0;padding:0;list-style:none;display:grid;gap:9px;font-size:15px}
+.ck li{display:grid;grid-template-columns:22px minmax(0,1fr);gap:4px}
+.ck li::before{content:"";width:16px;height:16px;margin-top:4px;border-radius:4px;background:var(--red) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4 8.5l2.5 2.5L12 5.5' fill='none' stroke='%23fff' stroke-width='2'/%3E%3C/svg%3E") center/100% no-repeat}
+@media(max-width:960px){.ck{grid-template-columns:minmax(0,1fr)}}
+
+/* 옵션 */
+.op{margin:28px 0 0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:40px;border-top:1px solid var(--line)}
+.op li{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:14px 0;border-bottom:1px solid var(--line);font-size:15.5px}
+.op li b{font-weight:900;white-space:nowrap;color:var(--ink)}
+@media(max-width:760px){.op{grid-template-columns:minmax(0,1fr)}}
+
+/* 월 운영 */
+.care{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:28px}
+.care .pc .pr small{display:block;font-size:13px;font-weight:500;color:var(--sub);letter-spacing:0;margin-top:6px}
+@media(max-width:860px){.care{grid-template-columns:minmax(0,1fr)}}
+.notes{margin-top:32px;border:1px dashed var(--line);border-radius:18px;padding:20px 24px}
+.notes b{font-size:15px}
+.notes ul{margin:10px 0 0;padding:0 0 0 18px;display:grid;gap:6px;font-size:14px;color:var(--sub)}
+
+/* 진행 */
+.flow{background:var(--dark);color:#f2f0ed}
+.steps{list-style:none;margin:32px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;counter-reset:s}
+.steps li{border-top:3px solid #3a3836;padding-top:14px;counter-increment:s}
+.steps li:first-child{border-color:var(--red)}
+.steps li::before{content:"0" counter(s);font-size:13px;color:#9EA0FF;font-weight:900}
+.steps b{display:block;font-size:18px;margin:2px 0 4px}
+.steps span{font-size:14.5px;color:#bdb8b1}
+@media(max-width:900px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:460px){.steps{grid-template-columns:minmax(0,1fr)}}
+
+/* FAQ */
+.faq{margin-top:24px;border-top:1px solid var(--line);max-width:880px}
+.faq details{border-bottom:1px solid var(--line)}
+.faq summary{cursor:pointer;padding:16px 0;font-weight:700;font-size:16.5px;list-style:none;display:flex;justify-content:space-between;gap:16px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";color:var(--red);font-size:22px;line-height:1}
+.faq details[open] summary::after{content:"–"}
+.faq p{margin:0 0 16px;color:var(--sub)}
+
+/* 마지막 문의 */
+.end{background:var(--red);color:#fff}
+.end .wrap{display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap}
+.end p{margin:8px 0 0;opacity:.9}
+.end .acts{display:flex;gap:10px;flex-wrap:wrap}
+.end .btn.p{background:#fff;color:var(--red)}
+.end .mail{margin-top:14px;font-size:14px;opacity:.9}.end .mail b{margin-left:6px}
+
+footer{padding:32px max(5vw,16px);font-size:13px;color:var(--sub);border-top:1px solid var(--line)}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;line-height:1.8}
+footer a{text-decoration:none;font-weight:700;color:var(--ink)}
+.mbar{display:none}
+@media(max-width:640px){
+ .mbar{display:grid;grid-template-columns:1fr 1.5fr;gap:8px;position:fixed;left:0;right:0;bottom:0;z-index:30;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:var(--bg);border-top:1px solid var(--line)}
+ .mbar a{display:flex;align-items:center;justify-content:center;min-height:48px;border-radius:12px;text-decoration:none;font-weight:700;border:1px solid var(--line)}
+ .mbar a.on{background:var(--red);color:#fff;border-color:var(--red)}
+ .mbar a.kk{background:#FEE500;border-color:#FEE500;color:#191919}
+ body{padding-bottom:76px}
+}
+[hidden]{display:none!important}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<nav><div class="wrap">
+  <a class="logo" href="../" data-t="home_aria" aria-label="BONDA 홈">BONDA<small>본다</small><span class="tag">GLOBAL</span></a>
+  <div class="navl"><a href="#packages" data-t="m1">패키지</a><a href="#options" data-t="m2">추가 옵션</a><a href="#care" data-t="m3">월 운영</a><a href="#faq" data-t="m4">자주 묻는 질문</a></div>
+  <div class="lang" role="group" aria-label="Language">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z"/></svg>
+    <button type="button" data-l="ko" lang="ko">KO</button><button type="button" data-l="en" lang="en">EN</button><button type="button" data-l="zh" lang="zh-Hans">中文</button>
+  </div>
+  <a class="btn p" href="../#request" data-go="launch" data-t="nav_cta">무료 상담</a>
+</div></nav>
+
+<header class="band hero"><div class="wrap">
+  <div>
+    <div class="eye">KOREA LAUNCH <span data-t="eye">해외 브랜드 · 외국인 창업자</span></div>
+    <h1 data-t="h1">한국 법인 설립 후,<br>한국 고객이 만나는<br><em>모든 웹</em>을 한 번에</h1>
+    <p class="lead" data-t="lead">브랜드 홈페이지부터 쇼핑몰, 결제 연동, 운영까지. 한 · 영 · 중으로 직접 소통하며 한국 시장 진출에 필요한 웹을 한 팀이 끝까지 맡습니다.</p>
+    <div class="cta"><a class="btn p" href="#packages" data-t="cta_pk">패키지 보기</a><a class="btn g" href="../#request" data-go="launch" data-t="cta">무료 상담 받기</a></div>
+    <ul class="facts"><li data-t="f1">한 · 영 · 중 직접 소통</li><li data-t="f2">한국형 UX · 로컬라이징</li><li data-t="f3">로그인 · PG 결제 연동</li></ul>
+  </div>
+  <div class="rm">
+    <b data-t="rm_h">한국 진출 단계별로 필요한 웹</b>
+    <ol>
+      <li><small>STEP 01</small><strong data-t="st1">진출 초기</strong><span data-t="st1_l">브랜드 공식 홈페이지 · 글로벌 사이트 한국어 버전 · 법인 소개 홈페이지</span></li>
+      <li><small>STEP 02</small><strong data-t="st2">판매 시작</strong><span data-t="st2_l">한국형 자사 쇼핑몰 · 와디즈 · 텀블벅 펀딩 페이지 · 쿠팡 · 스마트스토어 · 29CM · 무신사 상세페이지 · 팝업스토어 랜딩</span></li>
+      <li><small>STEP 03</small><strong data-t="st3">운영 · 성장</strong><span data-t="st3_l">네이버 · 카카오 노출 세팅 · 예약 · 상담 웹사이트 · B2B 바이어 소개 페이지 · 월 유지보수</span></li>
+    </ol>
+  </div>
+</div></header>
+
+<section class="band"><div class="wrap">
+  <h2 data-t="pain_h">한국 진출 때 가장 많이 막히는 3가지</h2>
+  <div class="cc">
+    <article><em data-t="p1t">#로그인</em><h3 data-t="p1h">카카오 · 네이버 로그인 연동</h3><p data-t="p1p">한국 고객은 가입 폼보다 간편 로그인을 먼저 찾아요. 개발자 센터 앱 등록부터 검수 신청까지 함께 챙겨요.</p></article>
+    <article><em data-t="p2t">#PG 심사</em><h3 data-t="p2h">토스페이먼츠 · 이니시스 결제 심사</h3><p data-t="p2p">사업자 정보 표기, 약관, 환불 정책처럼 심사에서 확인하는 항목을 사이트에 먼저 갖춰 둡니다.</p></article>
+    <article><em data-t="p3t">#결제 UX</em><h3 data-t="p3h">한국 고객이 바로 결제하는 흐름</h3><p data-t="p3p">카카오페이 · 네이버페이 · 토스페이 간편결제와 모바일 중심 구매 흐름으로 결제 직전 이탈을 줄여요.</p></article>
+  </div>
+  <div class="vs">
+    <div class="no"><small data-t="no_h">따로 맡기면</small><ul><li data-t="no1">개발사 · 번역사 · 대표님 사이에서 전달이 반복돼요</li><li data-t="no2">한국 결제 · 심사 기준을 모르는 개발사와 다시 맞춰야 해요</li><li data-t="no3">심사 반려 후 수정하느라 오픈이 밀려요</li></ul></div>
+    <div class="yes"><small data-t="yes_h">BONDA와 함께</small><ul><li data-t="yes1">대표님과 한국어 · 영어 · 중국어로 직접 소통해요</li><li data-t="yes2">한국 로그인 · 결제 · 심사 기준에 맞춰 처음부터 설계해요</li><li data-t="yes3">기획 · 디자인 · 개발 · 로컬라이징을 한 팀이 끝까지 맡아요</li></ul></div>
+  </div>
+</div></section>
+
+<section class="band soft" id="packages"><div class="wrap">
+  <h2 data-t="pk_h2">단계에 맞는 패키지를 고르세요</h2>
+  <p class="lead" data-t="pk_lead">기본 패키지로 부담 없이 시작하고, 필요한 기능은 옵션으로 더합니다.</p>
+  <div class="pk">
+    <article class="pc">
+      <div class="no">KOREA ENTRY</div>
+      <h3 data-t="e_h">한국 시장 진출 패키지</h3><div class="s" data-t="e_s">한국 법인 설립 후 브랜드의 첫 공식 웹사이트</div>
+      <div class="pr" data-t="e_pr">99만 원 ~</div><div class="pn" data-t="e_pn">VAT 별도 · 제작 7 – 14일</div>
+      <ul class="chk"><li data-t="e1">한국어 브랜드 공식 홈페이지 (5페이지 이내)</li><li data-t="e2">한국 소비자 맞춤 콘텐츠 로컬라이징</li><li data-t="e3">PC · 모바일 반응형 디자인</li><li data-t="e4">회사 소개 · 브랜드 스토리</li><li data-t="e5">고객 문의 폼</li><li data-t="e6">네이버 · 구글 기본 SEO</li><li data-t="e7">한 · 영 · 중 프로젝트 커뮤니케이션</li></ul>
+      <div class="for" data-t="e_for">추천: 한국에 처음 진출하는 해외 브랜드 · 외국인 창업자 · 신규 한국 법인</div>
+      <a class="btn g" href="../#request" data-go="entry" data-t="cta_pkg">이 패키지로 상담</a>
+    </article>
+    <article class="pc rec">
+      <div class="no">KOREA COMMERCE <span class="badge" data-t="badge">주력 상품</span></div>
+      <h3 data-t="c_h">한국 판매 시작 패키지</h3><div class="s" data-t="c_s">한국 소비자가 실제로 구매할 수 있는 온라인 판매 환경</div>
+      <div class="pr" data-t="c_pr">249만 원 ~</div><div class="pn" data-t="c_pn">VAT 별도 · 제작 14 – 28일 · 카페24 등 솔루션 기반</div>
+      <ul class="chk"><li data-t="cm1">한국형 자사 쇼핑몰 구축</li><li data-t="cm2">한국 소비자 맞춤 구매 UX/UI</li><li data-t="cm3">카카오 · 네이버 간편 로그인 설정</li><li data-t="cm4">국내 PG 결제 연동 · 심사 신청 지원</li><li data-t="cm5">상품 · 배송 · 주문 관리 환경 설정</li><li data-t="cm6">기본 상품 5개 등록</li><li data-t="cm7">관리자 운영 가이드</li><li data-t="cm8">오픈 후 30일 구축 범위 내 오류 지원</li></ul>
+      <div class="more" data-t="c_more">맞춤 개발형 쇼핑몰은 490만 원 ~ 별도 견적</div>
+      <div class="for" data-t="c_for">추천: 한국에서 제품을 판매하려는 해외 브랜드 · D2C 브랜드 · 해외 쇼핑몰 운영 기업</div>
+      <a class="btn p" href="../#request" data-go="commerce" data-t="cta_pkg">이 패키지로 상담</a>
+    </article>
+    <article class="pc">
+      <div class="no">KOREA GROWTH</div>
+      <h3 data-t="g_h">한국 운영 · 성장 패키지</h3><div class="s" data-t="g_s">한국 현지 웹 운영을 맡는 외부 디지털 파트너</div>
+      <div class="pr" data-t="g_pr">월 19만 원 ~</div><div class="pn" data-t="g_pn">VAT 별도 · 월 구독형</div>
+      <ul class="chk"><li data-t="g1">홈페이지 · 쇼핑몰 유지보수</li><li data-t="g2">한국어 콘텐츠 수정</li><li data-t="g3">배너 · 이벤트 페이지 업데이트</li><li data-t="g4">네이버 · 카카오 운영 환경 관리</li><li data-t="g5">웹사이트 오류 점검</li><li data-t="g6">한국어 기술 커뮤니케이션</li><li data-t="g7">월별 작업 내역 리포트</li></ul>
+      <div class="for" data-t="g_for">추천: 한국 내 웹 운영 인력이 없는 해외 기업 · 브랜드</div>
+      <a class="btn g" href="#care" data-t="care_go">월 운영 플랜 보기</a>
+    </article>
+  </div>
+
+  <article class="allin">
+    <div>
+      <div class="k">BONDA · KOREA LAUNCH ALL-IN-ONE</div>
+      <h3 data-t="a_h">한국 시장 진출 올인원 패키지</h3>
+      <p data-t="a_s">홈페이지부터 쇼핑몰, 노출 세팅, 오픈 후 운영까지 한 번에 맡기고 싶을 때</p>
+      <div class="pr" data-t="a_pr">490만 원 ~</div><div class="pn" data-t="a_pn">VAT 별도 · 제작 4 – 6주 · 솔루션 기반 제작 기준</div>
+      <a class="btn" href="../#request" data-go="allin" data-t="cta_pkg">이 패키지로 상담</a>
+    </div>
+    <ul class="chk"><li data-t="a1">한국 시장 진출 웹 전략 컨설팅</li><li data-t="a2">한국어 브랜드 공식 홈페이지</li><li data-t="a3">한국형 자사 쇼핑몰 구축</li><li data-t="a4">국내 PG · 간편 로그인 연동 지원</li><li data-t="a5">대표 상품 상세페이지 1종</li><li data-t="a6">네이버 · 카카오 기본 노출 세팅</li><li data-t="a7">한국어 콘텐츠 로컬라이징</li><li data-t="a8">오픈 후 1개월 기본 운영 지원</li></ul>
+  </article>
+</div></section>
+
+<section class="band" id="included"><div class="wrap">
+  <h2 data-t="ck_h">쇼핑몰 구축 때 챙기는 체크리스트</h2>
+  <p class="lead" data-t="ck_lead">KOREA COMMERCE · 올인원 패키지에 포함돼요.</p>
+  <div class="ck">
+    <div><b data-t="k1">사이트 필수 요건</b><ul><li data-t="k1a">하단 사업자 정보 표기 (상호 · 대표자 · 사업자등록번호 · 주소 · 연락처)</li><li data-t="k1b">통신판매업 신고번호 표기</li><li data-t="k1c">이용약관 · 개인정보처리방침 페이지</li><li data-t="k1d">교환 · 환불 · 배송 정책 페이지</li></ul></div>
+    <div><b data-t="k2">로그인 · 결제</b><ul><li data-t="k2a">카카오 · 네이버 간편 로그인</li><li data-t="k2b">토스페이먼츠 · KG이니시스 PG 연동</li><li data-t="k2c">카카오페이 · 네이버페이 · 토스페이</li><li data-t="k2d">PG 심사 신청 서류 · 화면 준비 지원</li></ul></div>
+    <div><b data-t="k3">로컬라이징</b><ul><li data-t="k3a">상품명 · 상세페이지 한국어 문구</li><li data-t="k3b">모바일 우선 화면 · 한국식 구매 흐름</li><li data-t="k3c">주문 · 배송 알림 문구</li><li data-t="k3d">운영 방법 영어 · 중국어 안내</li></ul></div>
+  </div>
+</div></section>
+
+<section class="band soft" id="options"><div class="wrap">
+  <h2 data-t="op_h">필요한 기능만 옵션으로</h2>
+  <p class="lead" data-t="op_lead">패키지에 없는 작업은 옵션으로 더할 수 있어요.</p>
+  <ul class="op">
+    <li><span data-t="o1">일반 페이지 추가</span><b data-t="o1p">15만 원 ~ / 장</b></li>
+    <li><span data-t="o2">영어 · 중국어 버전 추가</span><b data-t="o2p">39만 원 ~ / 언어</b></li>
+    <li><span data-t="o3">한국어 마케팅 카피 기획</span><b data-t="o3p">29만 원 ~</b></li>
+    <li><span data-t="o4">상품 상세페이지 제작</span><b data-t="o4p">49만 원 ~ / 상품</b></li>
+    <li><span data-t="o5">와디즈 · 텀블벅 펀딩 페이지</span><b data-t="o5p">99만 원 ~</b></li>
+    <li><span data-t="o6">팝업스토어 · 이벤트 페이지</span><b data-t="o6p">69만 원 ~</b></li>
+    <li><span data-t="o7">예약 시스템 추가</span><b data-t="o7p">49만 원 ~</b></li>
+    <li><span data-t="o8">관리자 기능 맞춤 개발</span><b data-t="o8p">99만 원 ~</b></li>
+    <li><span data-t="o9">외부 API 연동</span><b data-t="o9p">49만 원 ~</b></li>
+    <li><span data-t="o10">네이버 · 카카오 추가 세팅</span><b data-t="o10p">29만 원 ~</b></li>
+    <li><span data-t="o11">B2B 바이어 소개 자료</span><b data-t="o11p">49만 원 ~</b></li>
+    <li><span data-t="o12">긴급 제작</span><b data-t="o12p">기본 견적 + 30%</b></li>
+  </ul>
+</div></section>
+
+<section class="band" id="care"><div class="wrap">
+  <h2 data-t="care_h">오픈 후에도, 한국 운영 파트너로</h2>
+  <p class="lead" data-t="care_lead">KOREA GROWTH 월 구독 플랜이에요. 한국어로 대신 연락하고, 고치고, 업데이트합니다.</p>
+  <div class="care">
+    <article class="pc">
+      <div class="no">BASIC</div>
+      <div class="pr"><span data-t="cb_pr">19만 원</span><small data-t="per">/ 월 · VAT 별도</small></div>
+      <ul class="chk"><li data-t="b1">월 2시간 작업</li><li data-t="b2">텍스트 · 이미지 수정</li><li data-t="b3">기본 오류 점검</li><li data-t="b4">3영업일 내 응답</li></ul>
+      <a class="btn g" href="../#request" data-go="growth" data-t="cta_plan" style="margin-top:auto">이 플랜으로 상담</a>
+    </article>
+    <article class="pc rec">
+      <div class="no">BUSINESS <span class="badge" data-t="badge_rec">추천</span></div>
+      <div class="pr"><span data-t="cu_pr">49만 원</span><small data-t="per">/ 월 · VAT 별도</small></div>
+      <ul class="chk"><li data-t="u1">월 6시간 작업</li><li data-t="u2">배너 · 상품 업데이트</li><li data-t="u3">운영 환경 관리</li><li data-t="u4">1영업일 내 응답</li></ul>
+      <a class="btn p" href="../#request" data-go="growth" data-t="cta_plan" style="margin-top:auto">이 플랜으로 상담</a>
+    </article>
+    <article class="pc">
+      <div class="no">PARTNER</div>
+      <div class="pr"><span data-t="cr_pr">99만 원</span><small data-t="per">/ 월 · VAT 별도</small></div>
+      <ul class="chk"><li data-t="r1">월 12시간 작업</li><li data-t="r2">캠페인 페이지 지원</li><li data-t="r3">다국어 운영 지원</li><li data-t="r4">우선 기술 대응</li></ul>
+      <a class="btn g" href="../#request" data-go="growth" data-t="cta_plan" style="margin-top:auto">이 플랜으로 상담</a>
+    </article>
+  </div>
+  <div class="notes">
+    <b data-t="nt_h">견적 전에 알려 드려요</b>
+    <ul><li data-t="nt1">VAT · 호스팅 · 도메인 · 유료 솔루션 · PG 가입비 · 촬영비는 별도예요.</li><li data-t="nt2">PG 심사 통과와 플랫폼 입점 승인은 보장하지 않아요. 반려 사유가 나오면 수정은 함께합니다.</li><li data-t="nt3">법인 설립 · 인증 대행은 하지 않아요. 웹 구축과 운영만 맡습니다.</li><li data-t="nt4">약관 · 정책 문구는 템플릿 기반 초안이며, 법률 검토는 별도예요.</li></ul>
+  </div>
+</div></section>
+
+<section class="band flow"><div class="wrap">
+  <h2 data-t="st_h">이렇게 진행돼요</h2>
+  <ol class="steps">
+    <li><b data-t="s1">무료 상담</b><span data-t="s1s">한 · 영 · 중 · 진출 단계 확인</span></li>
+    <li><b data-t="s2">범위 · 견적 확정</b><span data-t="s2s">고정 금액 · 일정 문서화</span></li>
+    <li><b data-t="s3">제작 · 연동</b><span data-t="s3s">주 1회 진행 공유</span></li>
+    <li><b data-t="s4">오픈 · 운영</b><span data-t="s4s">인계 후 월 운영으로 이어서</span></li>
+  </ol>
+</div></section>
+
+<section class="band" id="faq"><div class="wrap">
+  <h2 data-t="faq_h">자주 묻는 질문</h2>
+  <div class="faq">
+    <details><summary data-t="q1">한국어를 못해도 진행할 수 있나요?</summary><p data-t="qa1">네. 상담부터 주간 공유, 운영 인계까지 영어 · 중국어로 진행할 수 있어요. 한국 고객이 보는 화면 문구는 한국어로 다듬어 드립니다.</p></details>
+    <details><summary data-t="q2">PG 심사에서 반려되면 어떻게 하나요?</summary><p data-t="qa2">반려 사유에 맞춰 사이트 표기 · 정책 페이지 · 화면을 수정하고 재심사까지 함께합니다. PG사마다 기준이 달라 통과를 보장하지는 않지만, 자주 반려되는 항목은 처음부터 갖춰 둡니다.</p></details>
+    <details><summary data-t="q3">카페24 같은 솔루션으로 만드나요, 직접 개발하나요?</summary><p data-t="qa3">KOREA COMMERCE는 카페24 등 솔루션 기반이라 빠르고 운영이 쉬워요. 특별한 기능이 필요하거나 규모가 크면 맞춤 개발형(490만 원 ~)으로 따로 견적을 드려요.</p></details>
+    <details><summary data-t="q4">법인 설립도 대행해 주나요?</summary><p data-t="qa4">아니요. 법인 설립 · 인증은 전문 기관과 진행해 주세요. BONDA는 그 이후의 홈페이지 · 쇼핑몰 · 결제 · 운영을 맡습니다.</p></details>
+    <details><summary data-t="q5">비용은 어떻게 정해지나요?</summary><p data-t="qa5">필요한 페이지 · 상품 수, 로그인 · 결제 수단, 소통 언어를 확인한 뒤 범위를 문서로 확정하고 고정 금액으로 진행해요. 소스 코드 · 계정 · 문서는 전부 고객 소유예요.</p></details>
+  </div>
+</div></section>
+
+<section class="band end"><div class="wrap">
+  <div><h2 data-t="end_h">한 줄만 적어 주셔도 됩니다</h2><p data-t="end_p">영업일 하루 안에 회신 · 첫 상담 무료</p><div class="mail"><span data-t="mail">이메일</span><b>bonda.contact@gmail.com</b></div></div>
+  <div class="acts"><a class="btn p" href="../#request" data-go="launch" data-t="cta">무료 상담 받기</a><a class="btn kk" href="#" data-kakao hidden data-t="kakao">카카오톡 문의</a></div>
+</div></section>
+
+<footer><div class="wrap">
+  <div><b>BONDA</b> 본다 · <span data-t="foot">웹앱 기획 · 디자인 · 개발</span></div>
+  <a href="../" data-t="back">← BONDA 홈으로</a>
+</div></footer>
+<div class="mbar"><a class="kk" href="#" data-kakao hidden data-t="kakao">카카오톡 문의</a><a href="../#request" class="on" data-go="launch" data-t="nav_cta">무료 상담</a></div>
+
+<script>
+{
+const KAKAO='https://open.kakao.com/o/sEX1ZtZi';
+document.querySelectorAll('[data-kakao]').forEach(a=>{if(KAKAO){a.hidden=false;a.href=KAKAO;a.target='_blank';a.rel='noopener'}});
+
+/* 번역 — 한국어 원문은 HTML에 있고, 영어 · 중국어만 여기에 */
+const I={
+en:{title:'Korea Launch Web Packages · BONDA',home_aria:'BONDA home',nav_cta:'Free consultation',m1:'Packages',m2:'Add-ons',m3:'Monthly care',m4:'FAQ',
+ eye:'For overseas brands & foreign founders',h1:'Entering Korea?<br>We build <em>every site</em><br>your Korean customers see',
+ lead:'From your brand website to your online store, payments and ongoing operations. We talk with you directly in Korean, English or Chinese, and one team owns your whole Korea launch.',
+ cta_pk:'See packages',cta:'Get a free consultation',f1:'Direct communication in KO · EN · ZH',f2:'Korean-style UX & localization',f3:'Login & PG payment integration',
+ rm_h:'What you need at each stage in Korea',st1:'Market entry',st1_l:'Brand website · Korean version of your global site · Korean entity introduction site',
+ st2:'Start selling',st2_l:'Korean online store · Wadiz / Tumblbug funding pages · Coupang / Smart Store / 29CM / Musinsa detail pages · Pop-up store landing pages',
+ st3:'Operate & grow',st3_l:'Naver / Kakao visibility setup · Booking & inquiry sites · B2B buyer pages · Monthly maintenance',
+ pain_h:'3 things that block most brands entering Korea',
+ p1t:'#Login',p1h:'Kakao & Naver login',p1p:'Korean shoppers look for one-tap social login before a sign-up form. We handle it from developer-console app registration to review submission.',
+ p2t:'#Payment review',p2h:'Passing Toss Payments & Inicis review',p2p:'Business info disclosure, terms, refund policy — we put everything reviewers check on the site before you apply.',
+ p3t:'#Checkout',p3h:'A checkout Korean customers finish',p3p:'KakaoPay, Naver Pay and Toss Pay plus a mobile-first purchase flow to cut drop-off right before payment.',
+ no_h:'Hiring separately',no1:'Messages bounce between developer, translator and you',no2:"You re-explain Korean payment and review rules to a developer who doesn't know them",no3:'A rejected review means rework and a delayed launch',
+ yes_h:'With BONDA',yes1:'We talk with you directly in Korean, English or Chinese',yes2:'Built around Korean login, payment and review rules from day one',yes3:'One team owns planning, design, development and localization end to end',
+ pk_h2:'Pick the package for your stage',pk_lead:'Start with an approachable base package and add only the features you need as options.',
+ e_h:'Korea Entry package',e_s:"Your brand's first official website after setting up in Korea",e_pr:'From KRW 990K',e_pn:'VAT excl. · 7–14 days',
+ e1:'Korean brand website (up to 5 pages)',e2:'Content localized for Korean consumers',e3:'Responsive design for PC & mobile',e4:'Company introduction & brand story',e5:'Customer inquiry form',e6:'Basic Naver & Google SEO',e7:'Project communication in KO · EN · ZH',
+ e_for:'Best for: overseas brands entering Korea for the first time, foreign founders, new Korean entities',cta_pkg:'Consult on this package',
+ badge:'Most popular',c_h:'Korea Commerce package',c_s:'An online store where Korean consumers can actually buy',c_pr:'From KRW 2.49M',c_pn:'VAT excl. · 14–28 days · Built on a platform such as Cafe24',
+ cm1:'Korean-style online store build',cm2:'Purchase UX/UI tailored to Korean consumers',cm3:'Kakao & Naver social login setup',cm4:'Korean PG payment integration & application support',cm5:'Product, shipping and order management setup',cm6:'5 products uploaded to start',cm7:'Admin operations guide',cm8:'30 days of bug support after launch (within build scope)',
+ c_more:'Fully custom-built stores are quoted separately from KRW 4.9M',c_for:'Best for: overseas brands selling in Korea, D2C brands, companies running overseas online stores',
+ g_h:'Korea Growth package',g_s:'An outside digital partner that runs your web presence in Korea',g_pr:'From KRW 190K / month',g_pn:'VAT excl. · Monthly subscription',
+ g1:'Website & store maintenance',g2:'Korean content edits',g3:'Banner & event page updates',g4:'Naver & Kakao channel management',g5:'Website error checks',g6:'Technical communication in Korean on your behalf',g7:'Monthly work report',
+ g_for:'Best for: overseas companies and brands with no web operations staff in Korea',care_go:'See monthly plans',
+ a_h:'Korea Launch all-in-one package',a_s:'When you want one team to handle everything — website, store, visibility setup and post-launch operations',a_pr:'From KRW 4.9M',a_pn:'VAT excl. · 4–6 weeks · Platform-based build',
+ a1:'Korea market web strategy consulting',a2:'Korean brand website',a3:'Korean-style online store',a4:'Korean PG & social login integration support',a5:'1 hero product detail page',a6:'Basic Naver & Kakao visibility setup',a7:'Korean content localization',a8:'1 month of basic operations support after launch',
+ ck_h:'Online store checklist',ck_lead:'Included in Korea Commerce and the all-in-one package.',
+ k1:'Required site disclosures',k1a:'Business info in the footer (company name, CEO, business registration no., address, contact)',k1b:'Mail-order business report number',k1c:'Terms of service & privacy policy pages',k1d:'Exchange, refund & shipping policy pages',
+ k2:'Login & payments',k2a:'Kakao & Naver social login',k2b:'Toss Payments · KG Inicis PG integration',k2c:'KakaoPay · Naver Pay · Toss Pay',k2d:'Help preparing PG application documents and screens',
+ k3:'Localization',k3a:'Korean copy for product names and detail pages',k3b:'Mobile-first screens and a Korean-style purchase flow',k3c:'Order and shipping notification copy',k3d:'Operations guide in English and Chinese',
+ op_h:'Add only what you need',op_lead:'Anything outside a package can be added as an option.',
+ o1:'Extra standard page',o1p:'From KRW 150K / page',o2:'English or Chinese version',o2p:'From KRW 390K / language',o3:'Korean marketing copywriting',o3p:'From KRW 290K',o4:'Product detail page',o4p:'From KRW 490K / product',o5:'Wadiz / Tumblbug funding page',o5p:'From KRW 990K',o6:'Pop-up store / event page',o6p:'From KRW 690K',
+ o7:'Booking system',o7p:'From KRW 490K',o8:'Custom admin features',o8p:'From KRW 990K',o9:'External API integration',o9p:'From KRW 490K',o10:'Additional Naver / Kakao setup',o10p:'From KRW 290K',o11:'B2B buyer introduction deck',o11p:'From KRW 490K',o12:'Rush delivery',o12p:'Base quote + 30%',
+ care_h:'After launch, your operations partner in Korea',care_lead:'Korea Growth monthly plans. We contact, fix and update in Korean on your behalf.',
+ cb_pr:'KRW 190K',cu_pr:'KRW 490K',cr_pr:'KRW 990K',per:'/ month · VAT excl.',badge_rec:'Recommended',cta_plan:'Consult on this plan',
+ b1:'2 hours of work per month',b2:'Text & image edits',b3:'Basic error checks',b4:'Reply within 3 business days',
+ u1:'6 hours of work per month',u2:'Banner & product updates',u3:'Operations management',u4:'Reply within 1 business day',
+ r1:'12 hours of work per month',r2:'Campaign page support',r3:'Multilingual operations support',r4:'Priority technical response',
+ nt_h:'Good to know before a quote',nt1:'VAT, hosting, domain, paid platforms, PG sign-up fees and photography are charged separately.',nt2:"We can't guarantee PG approval or marketplace listing approval. If something is rejected, we fix it with you.",nt3:"We don't handle company incorporation or certification. We build and run your web presence only.",nt4:'Terms and policy texts are template-based drafts; legal review is separate.',
+ st_h:'How it works',s1:'Free consultation',s1s:'In KO · EN · ZH — we check your stage',s2:'Fix scope & quote',s2s:'Fixed price and schedule in writing',s3:'Build & integrate',s3s:'Weekly progress updates',s4:'Launch & operate',s4s:'Handover, then monthly care',
+ faq_h:'FAQ',q1:'Can we work without speaking Korean?',qa1:'Yes. From the first call to weekly updates and handover, we can work in English or Chinese. Customer-facing copy is polished in Korean.',
+ q2:'What if the PG review is rejected?',qa2:"We revise disclosures, policy pages and screens to the stated reasons and stay with you through re-review. Criteria differ by provider, so approval isn't guaranteed, but common rejection items are covered from the start.",
+ q3:'Do you use a platform like Cafe24 or build from scratch?',qa3:'Korea Commerce is built on a platform such as Cafe24, so it is fast and easy to run. If you need special features or larger scale, we quote a custom build (from KRW 4.9M) separately.',
+ q4:'Do you also handle company incorporation?',qa4:'No. Please handle incorporation and certifications with specialist firms. BONDA takes care of everything web after that — site, store, payments and operations.',
+ q5:'How is the price set?',qa5:'We check the pages and products you need, your login and payment methods and your languages, fix the scope in writing, then work at a fixed price. Source code, accounts and documents all belong to you.',
+ end_h:'One line is enough to start',end_p:'Reply within one business day · First consultation free',mail:'Email',kakao:'KakaoTalk',foot:'Web app planning · design · development',back:'← BONDA home'},
+zh:{title:'Korea Launch 网站方案 · BONDA',home_aria:'BONDA 首页',nav_cta:'免费咨询',m1:'方案',m2:'加购选项',m3:'月度运营',m4:'常见问题',
+ eye:'面向海外品牌与外国创业者',h1:'进军韩国，<br>韩国顾客看到的<br><em>所有网站</em>一站搞定',
+ lead:'从品牌官网到网店、支付对接与日常运营。我们用韩语、英语、中文与您直接沟通，由一个团队负责到底。',
+ cta_pk:'查看方案',cta:'免费咨询',f1:'韩 · 英 · 中直接沟通',f2:'韩式 UX · 本地化',f3:'登录 · 支付对接',
+ rm_h:'进入韩国各阶段所需的网站',st1:'进入初期',st1_l:'品牌官网 · 全球网站韩语版 · 韩国法人介绍网站',
+ st2:'开始销售',st2_l:'韩国自营网店 · Wadiz / Tumblbug 众筹页面 · Coupang / Smart Store / 29CM / Musinsa 详情页 · 快闪店落地页',
+ st3:'运营与增长',st3_l:'Naver / Kakao 曝光设置 · 预约咨询网站 · B2B 买家介绍页 · 月度维护',
+ pain_h:'进入韩国市场最常卡住的 3 件事',
+ p1t:'#登录',p1h:'接入 Kakao · Naver 登录',p1p:'韩国用户更习惯一键社交登录，而不是填写注册表。从开发者平台注册应用到提交审核，我们全程负责。',
+ p2t:'#支付审核',p2h:'通过 Toss Payments · Inicis 支付审核',p2p:'营业信息公示、使用条款、退款政策等审核必查项目，我们在申请前就在网站上准备好。',
+ p3t:'#结账体验',p3h:'让韩国顾客顺畅付款的流程',p3p:'支持 KakaoPay、Naver Pay、Toss Pay 等简易支付，并以移动端为中心设计购买流程，减少付款前流失。',
+ no_h:'分开外包时',no1:'开发方、翻译方和您之间反复传话',no2:'要和不了解韩国支付与审核标准的开发方重新磨合',no3:'审核被驳回后返工，上线延期',
+ yes_h:'选择 BONDA',yes1:'直接用韩语、英语或中文与您沟通',yes2:'从一开始就按韩国登录、支付和审核标准设计',yes3:'策划、设计、开发、本地化由一个团队负责到底',
+ pk_h2:'选择适合您阶段的方案',pk_lead:'基础方案轻松起步，所需功能按需加购。',
+ e_h:'韩国市场进入方案',e_s:'在韩国设立法人后的第一个品牌官网',e_pr:'99 万韩元起',e_pn:'不含增值税 · 7–14 天',
+ e1:'韩语品牌官网（5 页以内）',e2:'针对韩国消费者的内容本地化',e3:'PC · 移动端响应式设计',e4:'公司介绍 · 品牌故事',e5:'客户咨询表单',e6:'Naver · Google 基础 SEO',e7:'韩 · 英 · 中项目沟通',
+ e_for:'适合：首次进入韩国的海外品牌、外国创业者、新设韩国法人',cta_pkg:'咨询此方案',
+ badge:'主推',c_h:'韩国开始销售方案',c_s:'让韩国消费者真正能下单的线上销售环境',c_pr:'249 万韩元起',c_pn:'不含增值税 · 14–28 天 · 基于 Cafe24 等建站平台',
+ cm1:'搭建韩式自营网店',cm2:'针对韩国消费者的购买 UX/UI',cm3:'Kakao · Naver 社交登录设置',cm4:'韩国支付（PG）对接与申请协助',cm5:'商品 · 配送 · 订单管理设置',cm6:'上架 5 个基础商品',cm7:'后台运营指南',cm8:'上线后 30 天内搭建范围内的问题支持',
+ c_more:'完全定制开发的网店 490 万韩元起，另行报价',c_for:'适合：想在韩国销售产品的海外品牌、D2C 品牌、海外网店运营企业',
+ g_h:'韩国运营与增长方案',g_s:'负责您在韩国网站运营的外部数字伙伴',g_pr:'每月 19 万韩元起',g_pn:'不含增值税 · 按月订阅',
+ g1:'官网 · 网店维护',g2:'韩语内容修改',g3:'Banner · 活动页面更新',g4:'Naver · Kakao 运营环境管理',g5:'网站故障检查',g6:'代您进行韩语技术沟通',g7:'月度工作报告',
+ g_for:'适合：在韩国没有网站运营人员的海外企业与品牌',care_go:'查看月度方案',
+ a_h:'韩国市场进入一站式方案',a_s:'希望把官网、网店、曝光设置和上线后运营全部交给一个团队时',a_pr:'490 万韩元起',a_pn:'不含增值税 · 4–6 周 · 基于建站平台',
+ a1:'韩国市场网站策略咨询',a2:'韩语品牌官网',a3:'韩式自营网店搭建',a4:'韩国支付与社交登录对接协助',a5:'1 个主推商品详情页',a6:'Naver · Kakao 基础曝光设置',a7:'韩语内容本地化',a8:'上线后 1 个月基础运营支持',
+ ck_h:'网店搭建检查清单',ck_lead:'包含在韩国开始销售方案与一站式方案中。',
+ k1:'网站必备要素',k1a:'页脚营业信息公示（商号、代表人、营业执照号、地址、联系方式）',k1b:'通信销售业申报编号',k1c:'使用条款 · 隐私政策页面',k1d:'换货 · 退款 · 配送政策页面',
+ k2:'登录 · 支付',k2a:'Kakao · Naver 社交登录',k2b:'Toss Payments · KG Inicis 支付接入',k2c:'KakaoPay · Naver Pay · Toss Pay',k2d:'协助准备支付审核所需资料与页面',
+ k3:'本地化',k3a:'商品名与详情页韩语文案',k3b:'移动端优先界面与韩式购买流程',k3c:'订单 · 配送通知文案',k3d:'英文 · 中文运营指南',
+ op_h:'只加购您需要的功能',op_lead:'方案以外的工作可作为选项加购。',
+ o1:'增加普通页面',o1p:'15 万韩元起 / 页',o2:'增加英文或中文版本',o2p:'39 万韩元起 / 语言',o3:'韩语营销文案策划',o3p:'29 万韩元起',o4:'商品详情页制作',o4p:'49 万韩元起 / 商品',o5:'Wadiz / Tumblbug 众筹页面',o5p:'99 万韩元起',o6:'快闪店 · 活动页面',o6p:'69 万韩元起',
+ o7:'增加预约系统',o7p:'49 万韩元起',o8:'后台功能定制开发',o8p:'99 万韩元起',o9:'外部 API 对接',o9p:'49 万韩元起',o10:'Naver · Kakao 追加设置',o10p:'29 万韩元起',o11:'B2B 买家介绍资料',o11p:'49 万韩元起',o12:'加急制作',o12p:'基础报价 + 30%',
+ care_h:'上线之后，也是您在韩国的运营伙伴',care_lead:'韩国运营与增长方案的月度计划。我们用韩语代您沟通、修改和更新。',
+ cb_pr:'19 万韩元',cu_pr:'49 万韩元',cr_pr:'99 万韩元',per:'/ 月 · 不含增值税',badge_rec:'推荐',cta_plan:'咨询此计划',
+ b1:'每月 2 小时工作',b2:'文字 · 图片修改',b3:'基础故障检查',b4:'3 个工作日内回复',
+ u1:'每月 6 小时工作',u2:'Banner · 商品更新',u3:'运营环境管理',u4:'1 个工作日内回复',
+ r1:'每月 12 小时工作',r2:'活动页面支持',r3:'多语言运营支持',r4:'优先技术响应',
+ nt_h:'报价前请先了解',nt1:'增值税、主机、域名、付费平台、支付开通费、拍摄费用另计。',nt2:'无法保证支付审核或平台入驻一定通过；如被驳回，我们会协助修改。',nt3:'我们不代办法人设立与认证，只负责网站搭建与运营。',nt4:'条款与政策文本为基于模板的草稿，法律审核需另行进行。',
+ st_h:'合作流程',s1:'免费咨询',s1s:'韩 · 英 · 中 · 确认您所处阶段',s2:'确定范围与报价',s2s:'书面确定固定金额与日程',s3:'制作与对接',s3s:'每周分享进度',s4:'上线与运营',s4s:'交接后可续接月度运营',
+ faq_h:'常见问题',q1:'不会韩语也能合作吗？',qa1:'可以。从咨询、每周进度分享到运营交接，都可以用英文或中文进行。面向顾客的页面文案会用韩语打磨。',
+ q2:'支付审核被驳回怎么办？',qa2:'我们会根据驳回原因修改公示、政策页面与界面，并协助重新审核。各家标准不同，无法保证通过，但常见的驳回项目会从一开始就准备好。',
+ q3:'用 Cafe24 等平台搭建，还是定制开发？',qa3:'韩国开始销售方案基于 Cafe24 等建站平台，上线快、运营方便。如需特殊功能或规模较大，我们会另行提供定制开发报价（490 万韩元起）。',
+ q4:'也代办法人设立吗？',qa4:'不代办。法人设立与认证请交由专业机构办理，BONDA 负责之后的官网、网店、支付与运营。',
+ q5:'费用如何确定？',qa5:'确认所需页面与商品数量、登录与支付方式及沟通语言后，以书面形式确定范围，按固定金额进行。源代码、账号与文档全部归您所有。',
+ end_h:'写一句话就可以开始',end_p:'一个工作日内回复 · 首次咨询免费',mail:'邮箱',kakao:'KakaoTalk 咨询',foot:'网页应用策划 · 设计 · 开发',back:'← 返回 BONDA 首页'}};
+
+const HTML_LANG={ko:'ko',en:'en',zh:'zh-Hans'}, FORM_LANG={ko:'한국어',en:'English',zh:'中文'};
+const nodes=[...document.querySelectorAll('[data-t]')];
+const KO={title:document.title};nodes.forEach(n=>{const k=n.dataset.t;if(!(k in KO))KO[k]=k==='home_aria'?n.getAttribute('aria-label'):n.innerHTML});
+const set=l=>{
+  const d=l==='ko'?KO:I[l];
+  nodes.forEach(n=>{const v=d[n.dataset.t];if(v==null)return;if(n.dataset.t==='home_aria')n.setAttribute('aria-label',v);else n.innerHTML=v});
+  document.title=d.title;document.documentElement.lang=HTML_LANG[l];
+  document.querySelectorAll('.lang button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===l));
+  /* 상담 버튼 → 메인 상담 폼으로, 패키지 · 언어를 미리 채워서 */
+  document.querySelectorAll('[data-go]').forEach(a=>a.href=`../?pkg=${a.dataset.go}&lang=${encodeURIComponent(FORM_LANG[l])}#request`);
+  try{localStorage.setItem('bonda-global-lang',l)}catch(e){}
+  const u=new URL(location.href);if(l==='ko')u.searchParams.delete('lang');else u.searchParams.set('lang',l);history.replaceState(null,'',u);
+};
+document.querySelector('.lang').addEventListener('click',e=>{const b=e.target.closest('button');if(b)set(b.dataset.l)});
+
+/* 처음 언어: 주소 ?lang= → 지난 선택 → 브라우저 언어 */
+let l=new URLSearchParams(location.search).get('lang');
+if(!I[l]&&l!=='ko'){try{l=localStorage.getItem('bonda-global-lang')}catch(e){l=null}}
+if(!I[l]&&l!=='ko'){const n=(navigator.language||'ko').toLowerCase();l=n.startsWith('ko')?'ko':n.startsWith('zh')?'zh':'en'}
+set(l);
+}
+</script>
+</body>
+</html>
