@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>BONDA · 웹앱 기획·디자인·개발</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&family=Noto+Sans+SC:wght@400;500;700;900&display=swap" rel="stylesheet">
 <style>
 /* VOICE: 짧고 단단하게 — 한 문장이면 한 문장으로
    IDEA: 화면설계서 한 장 — 화면 옆 번호 핀과 Description
@@ -480,6 +480,23 @@ footer .logo{font-size:17px;color:var(--ink)}
  .mbar a.on{background:var(--red);color:#fff;border-color:var(--red)}
  body{padding-bottom:76px}
 }
+/* 언어 선택 (KO / EN / 中文) */
+nav .lang{display:flex;align-items:center;gap:2px;padding:3px;margin-left:8px;border:1px solid var(--line);border-radius:999px;background:var(--soft);flex:none}
+nav .lang svg{width:16px;height:16px;margin:0 4px 0 8px;color:var(--sub);flex:none}
+nav .lang button{font:inherit;font-size:14px;font-weight:700;min-height:36px;min-width:44px;padding:0 12px;border:0;border-radius:999px;background:none;color:var(--sub);cursor:pointer}
+nav .lang button[aria-pressed=true]{background:var(--card);color:var(--ink);box-shadow:0 1px 4px rgba(0,0,0,.12)}
+nav .links a{flex:none}
+@media(max-width:1240px){nav .lang svg{display:none}.navk{display:none!important}}
+@media(max-width:1100px){nav .links a{padding:10px 8px}}
+@media(max-width:920px){nav .links{display:none}nav .lang{margin-left:auto}}
+@media(max-width:1060px){html[lang=en] nav .links{display:none}html[lang=en] nav .lang{margin-left:auto}}
+@media(max-width:860px){nav .lang~.btn{margin-left:8px}}
+@media(max-width:560px){nav .lang~.btn.p{display:none}nav .lang button{min-width:40px;padding:0 10px}}
+:root:lang(zh-Hans) body{font-family:"Noto Sans SC","Noto Sans KR",system-ui,sans-serif;word-break:normal}
+html:not([lang=ko]) .ko-only{display:none}
+.krnote{display:none;margin:0;padding:12px max(5vw,16px);background:var(--tint);color:var(--redt);font-size:14.5px;font-weight:700;text-align:center}
+html:not([lang=ko]) .krnote:has(+ .wp:not([hidden])){display:block}
+html[lang=en] .krnote [lang=zh-Hans],html[lang=zh-Hans] .krnote [lang=en]{display:none}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.cs,.sit{transition:none}.cs:hover,.sit:hover{transform:none}}
 </style>
 </head>
@@ -488,13 +505,14 @@ footer .logo{font-size:17px;color:var(--ink)}
 <nav><div class="wrap">
   <a class="logo" href="#top" aria-label="BONDA 홈"><span class="wm">BONDA<small>본다</small></span></a>
   <div class="links"><a href="#who">상황별 안내</a><a href="global/" class="gl-nav">해외 브랜드<small>Global</small></a><a href="#pricing">가격</a><a href="#portfolio">포트폴리오</a><a href="#reviews">고객 후기</a><a href="#process">진행 방식</a></div>
+  <div class="lang" role="group" aria-label="Language"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z"/></svg><button type="button" data-l="ko" aria-pressed="true" lang="ko">KO</button><button type="button" data-l="en" aria-pressed="false" lang="en">EN</button><button type="button" data-l="zh" aria-pressed="false" lang="zh-Hans">中文</button></div>
   <a class="btn kk navk" href="#" data-kakao hidden>카카오톡 문의</a><a class="btn p" href="#request">무료 상담</a>
 </div></nav>
 
 <header class="band hero" id="top"><div class="wrap">
   <div>
     <a class="badge5" href="#reviews"><span class="stars">★★★★★</span><b>5.0</b> 위시켓 클라이언트 평점 · 평가 5건</a>
-    <h1>만들고 싶은 서비스,<br><em>진짜로 오픈</em>하게<br>해 드립니다</h1>
+    <h1 data-i18n="h1">만들고 싶은 서비스,<br><em>진짜로 오픈</em>하게<br>해 드립니다</h1>
     <p class="lead">기획 · 디자인 · 개발 · 배포까지, 한 사람이 끝까지 책임집니다.</p>
     <div class="cta"><a class="btn p" href="#request">무료 상담 받기</a><a class="btn g" href="#cases">작업 사례 보기</a></div>
     <div class="facts">
@@ -593,6 +611,7 @@ footer .logo{font-size:17px;color:var(--ink)}
   <div class="pfcta"><b>비슷한 서비스를 만들고 싶으신가요?</b><a class="btn p" href="#request">무료 상담 받기</a></div>
 </div></section>
 
+<p class="krnote" id="krnote"><span lang="en">Detailed case studies are written in Korean. Ask us for an English walkthrough.</span><span lang="zh-Hans">案例详情以韩语撰写，如需中文讲解请联系我们。</span></p>
 <article class="wp" id="workpage" hidden></article>
 
 <section class="band rev-band" id="reviews"><div class="wrap">
@@ -641,7 +660,7 @@ footer .logo{font-size:17px;color:var(--ink)}
     <details><summary>앱스토어에도 올릴 수 있나요?</summary><p>휴대폰에 설치하는 앱 형태는 바로 가능하고, 스토어 출시는 상담 때 방법을 정합니다.</p></details>
     <details><summary>지원사업 · 투자 발표용으로 급하게 필요해요</summary><p>일정에 맞춰 시연 가능한 범위부터 먼저 만듭니다. 문의 때 날짜를 꼭 적어 주세요.</p></details>
     <details><summary>세금계산서 발행되나요?</summary><p>네. 사업자로 계약하고 세금계산서를 발행합니다.</p></details>
-    <details><summary>한국어를 못해도 진행할 수 있나요? <small lang="en">Can we work in English or Chinese?</small></summary><p>네. 상담부터 주간 공유, 운영 인계까지 영어 · 중국어로 진행할 수 있어요. 한국 고객이 보는 화면 문구는 한국어로 다듬어 드립니다.</p></details>
+    <details><summary>한국어를 못해도 진행할 수 있나요? <small lang="en" class="ko-only">Can we work in English or Chinese?</small></summary><p>네. 상담부터 주간 공유, 운영 인계까지 영어 · 중국어로 진행할 수 있어요. 한국 고객이 보는 화면 문구는 한국어로 다듬어 드립니다.</p></details>
     <details><summary>PG 심사에서 반려되면 어떻게 하나요?</summary><p>반려 사유에 맞춰 사이트 표기 · 정책 페이지 · 화면을 수정하고 재심사까지 함께합니다. PG사마다 기준이 달라 통과를 보장하지는 않지만, 자주 반려되는 항목은 처음부터 갖춰 둡니다.</p></details>
     <details><summary>카페24 · 아임웹 같은 쇼핑몰 빌더로도 되나요?</summary><p>네. 상품 수와 운영 방식에 따라 빌더가 더 빠르고 저렴할 수 있어요. 빌더와 직접 구축 중 맞는 방법을 상담 때 비교해서 추천드립니다.</p></details>
   </div>
@@ -664,7 +683,7 @@ footer .logo{font-size:17px;color:var(--ink)}
       <div><label for="bd">예산</label><select id="bd" name="bd"><option value="">선택</option><option>100만 원 미만</option><option>100 – 300만 원</option><option>300 – 500만 원</option><option>500만 원 이상</option><option>아직 모르겠어요</option></select></div>
       <div><label for="dt">희망 일정</label><input id="dt" name="dt" placeholder="예: 3월 오픈"></div>
     </div>
-    <div class="row"><div><label for="lg">상담 언어 <small>Language</small></label><select id="lg" name="lg"><option>한국어</option><option value="English">English</option><option value="中文">中文</option></select></div></div>
+    <div class="row"><div><label for="lg">상담 언어 <small class="ko-only">Language</small></label><select id="lg" name="lg"><option value="한국어">한국어</option><option value="English">English</option><option value="中文">中文</option></select></div></div>
     <div><label for="ms">내용 * <small>만들어 둔 링크가 있다면 함께</small></label><textarea id="ms" name="ms" required placeholder="어떤 서비스인지 편하게 적어 주세요."></textarea></div>
     <p class="err" id="err" role="alert"></p>
     <input type="text" name="_honey" id="hp" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true">
@@ -686,6 +705,218 @@ footer .logo{font-size:17px;color:var(--ink)}
 <a class="kfab" href="#" data-kakao hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#191919" d="M12 3C6.5 3 2 6.5 2 10.8c0 2.8 1.9 5.2 4.7 6.6l-1 3.6 4.1-2.7c.7.1 1.4.2 2.2.2 5.5 0 10-3.5 10-7.7S17.5 3 12 3z"/></svg>카카오톡 문의</a>
 <div class="mbar"><a href="#" data-kakao data-kbar hidden>카카오톡</a><a href="#cases" data-nokakao>작업 사례</a><a href="#request" class="on">무료 상담</a></div>
 
+<script>
+/* 다국어 (KO / EN / 中文) — 한국어 원문은 HTML 그대로, 아래 표에서 [한국어, English, 中文]으로 바꿔 끼웁니다.
+   문구를 고치면 여기 같은 줄도 함께 고쳐 주세요. 표에 없는 문구는 한국어로 남습니다. */
+window.BI=(()=>{
+const D=[
+['BONDA · 웹앱 기획·디자인·개발','BONDA · Web app planning, design & development','BONDA · Web App 策划·设计·开发'],
+['상황별 안내','Find your fit','按情况选择'],['해외 브랜드','Global brands','海外品牌'],['가격','Pricing','价格'],['포트폴리오','Portfolio','作品集'],['고객 후기','Reviews','客户评价'],['진행 방식','How it works','合作流程'],
+['카카오톡 문의','KakaoTalk','KakaoTalk 咨询'],['무료 상담','Free consultation','免费咨询'],['카카오톡','KakaoTalk','KakaoTalk'],
+['BONDA 홈','BONDA home','BONDA 首页'],['BONDA 작업 사례와 평가','BONDA work and reviews','BONDA 案例与评价'],['주요 수치','Key numbers','主要数据'],['분야 필터','Category filter','分类筛选'],['사용 도구','Tools we use','使用工具'],
+/* 히어로 */
+['위시켓 클라이언트 평점 · 평가 5건','Wishket client rating · 5 reviews','Wishket 客户评分 · 5 条评价'],
+['기획 · 디자인 · 개발 · 배포까지, 한 사람이 끝까지 책임집니다.','Planning, design, development and launch — one person owns it end to end.','从策划、设计、开发到上线，由一人全程负责。'],
+['무료 상담 받기','Get a free consultation','获取免费咨询'],['작업 사례 보기','See our work','查看案例'],
+['17건','17','17 个'],['실제 프로젝트','Real projects','实际项目'],['클라이언트 평점','Client rating','客户评分'],['소스 코드 고객 소유','You own the source code','源代码归客户所有'],
+['시니어 주문 웹','Senior ordering web app','老年人订购网页'],['기획 · 디자인 · 개발 1인','Planning, design & build by one person','策划 · 设计 · 开发 一人完成'],
+['서비스 영역 3개 · 권한 5단계','3 service areas · 5 permission levels','3 个服务模块 · 5 级权限'],
+['저작권 정산 사내 시스템','Copyright settlement system','版权结算内部系统'],['월 정산 5일 → 2일','Monthly settlement 5 → 2 days','月度结算 5 天 → 2 天'],
+['행사 견적 마켓플레이스','Event-quote marketplace','活动报价交易平台'],['출시 2달 내 150건 매칭','150 matches within 2 months of launch','上线 2 个月内匹配 150 单'],
+['기술인 매칭 플랫폼','Skilled-trades matching platform','技术人员匹配平台'],['핵심 업무 1–2클릭','Core tasks in 1–2 clicks','核心操作 1–2 次点击'],
+['“25년 경력동안 역대급 기획자입니다.”','“The best planner I’ve seen in 25 years.”','“25 年职业生涯中见过最出色的策划。”'],
+['XR 기술 기업 · 위시켓 평가','XR tech company · Wishket review','XR 技术企业 · Wishket 评价'],
+['사내 정산 시스템','Internal settlement system','内部结算系统'],['5일 → 2일','5 days → 2 days','5 天 → 2 天'],['월 정산 기간 단축','Shorter monthly settlement','月度结算周期缩短'],
+['이번 주 진행 공유','This week’s update','本周进度'],['화면설계서 확정','Screen spec signed off','页面设计书确认'],['디자인 1차 공유','First design review','设计初稿分享'],['개발 · 검수','Build · QA','开发 · 验收'],
+/* 수치 띠 */
+['건','',' 个'],['일',' days',' 天'],['평균 평점 · 전 항목 만점','Average rating · full marks in every category','平均评分 · 各项满分'],
+['재의뢰','Repeat client','回头客'],['같은 고객사의 두 번째 프로젝트','A second project from the same client','同一客户的第二个项目'],['오픈 후 무상 오류 수정','Free bug fixes after launch','上线后免费修复错误'],
+/* 상황 */
+['대표님, 지금 어떤 상황이세요?','Where are you right now?','您现在处于什么情况？'],
+['해당하는 카드를 누르면 바로 상담 신청으로 이어집니다.','Tap the card that fits and it goes straight into your request.','点击符合的卡片，即可直接进入咨询申请。'],
+['아이디어만 있어요','I only have an idea','我只有一个想法'],['무엇부터 만들어야 할지 막막해요','Not sure what to build first','不知道该从哪里开始'],['범위 설계','Scope design','范围设计'],
+['지원사업 · 투자 일정이 급해요','A grant or investor deadline is close','政府扶持或融资日程紧迫'],['발표 전에 보여줄 게 필요해요','I need something to show before the pitch','路演前需要可展示的成果'],['빠른 MVP','Fast MVP','快速 MVP'],
+['개발사 견적이 제각각이에요','Dev quotes are all over the place','开发公司报价差异很大'],['같은 기능인데 몇 배씩 차이 나요','Same features, quotes several times apart','同样的功能，报价相差好几倍'],['견적 기준 설계서','A spec to compare quotes','报价基准设计书'],
+['외주가 중간에 엎어졌어요','An outsourced project fell through','外包项目中途搁浅'],['만들다 만 결과물만 남았어요','All that’s left is half-built work','只剩下做了一半的成果'],['점검 후 이어서 완성','Review, then finish it','检查后接手完成'],
+['바이브코딩하다 멈췄어요','Stuck after vibe coding','AI 编程做到一半卡住了'],['배포 · 로그인 · 결제에서 막혔어요','Blocked on deploy, login or payments','卡在部署、登录或支付环节'],['마무리 · 배포','Finish · deploy','收尾 · 部署'],
+['앱으로도 내고 싶어요','I want an app too','也想做成 App'],['웹을 휴대폰 앱처럼 쓰고 싶어요','Use the web like a phone app','想让网页像手机 App 一样使用'],['앱 형태 전환','Turn it into an app','转为 App 形式'],
+['오픈했는데 반응이 없어요','Launched, but no traction','上线了却没有反响'],['가입은 하는데 쓰지를 않아요','People sign up but don’t use it','有人注册却不使用'],['진단 · 개선안','Diagnosis · improvement plan','诊断 · 改进方案'],
+['엑셀로 일하는 게 한계예요','Excel can’t keep up anymore','用 Excel 工作已到极限'],['주문 · 정산 · 고객 관리를 시스템으로','Move orders, settlement and customers into a system','将订单、结算、客户管理系统化'],['관리자 · 사내 시스템','Admin · internal system','管理后台 · 内部系统'],
+['해외 브랜드 · 외국인 창업자예요','We’re a global brand or foreign founder','我们是海外品牌 / 外国创业者'],
+['한국 법인 설립 후 홈페이지 · 쇼핑몰 · 운영까지 · Korea Launch','Website, online store and operations after setting up in Korea · Korea Launch','在韩设立法人后的官网 · 网店 · 运营 · Korea Launch'],
+['해외 브랜드 안내 보기','See the global brand page','查看海外品牌方案'],
+/* 가격 */
+['필요한 지점부터, 필요한 만큼만','Start where you need, pay for what you need','从需要的地方开始，只做需要的部分'],
+['진단 & IA · 플로우 설계','Diagnosis & IA · flow design','诊断 & IA · 流程设计'],['범위별 상이 · VAT 별도','Varies by scope · VAT excluded','视范围而定 · 不含增值税'],
+['개발 발주 전, 범위부터 정해야 할 때','When you need to set scope before hiring developers','在委托开发前需要先确定范围时'],
+['문제 정의 · MVP 범위 설정','Problem definition · MVP scope','问题定义 · MVP 范围设定'],['IA · 사용자 플로우','IA · user flows','IA · 用户流程'],['요구사항 정의서 · 화면 목록','Requirements doc · screen list','需求定义书 · 页面清单'],
+['기간','Timeline','周期'],['산출물','Deliverable','交付物'],['기획 문서','Planning docs','策划文档'],['이 패키지로 상담','Ask about this package','咨询此套餐'],['추천','Recommended','推荐'],
+['개발 착수용 화면설계 & Figma','Build-ready screen specs & Figma','可直接开发的页面设计 & Figma'],['화면 15 – 28장 기준 · VAT 별도','Based on 15 – 28 screens · VAT excluded','按 15 – 28 个页面计 · 不含增值税'],
+['개발팀은 있는데 디자인 · 명세가 없을 때','When you have developers but no design or spec','有开发团队但缺少设计和规格时'],
+['Figma 하이파이 디자인','High-fidelity Figma design','Figma 高保真设计'],['화면 ID · 기능 · API 설계서','Screen IDs · features · API spec','页面 ID · 功能 · API 设计书'],['상태 · 예외 정책 · QA 기준','States · edge-case rules · QA criteria','状态 · 异常规则 · QA 标准'],['설계서 + Figma','Spec + Figma','设计书 + Figma'],
+['기획 + 디자인 + 동작하는 MVP','Planning + design + a working MVP','策划 + 设计 + 可运行的 MVP'],['랜딩 · 소규모 90만 원 ~ · VAT 별도','Landing / small sites from ₩900K · VAT excluded','落地页 · 小型网站 90万韩元起 · 不含增值税'],
+['아이디어를 빠르게 검증하고 싶을 때','When you want to test an idea fast','想快速验证想法时'],['기획 · 디자인 · 웹 구축 전부','Planning, design and build — all of it','策划、设计、网站搭建全包'],
+['DB · 결제 · 알림 연동','Database · payments · notifications','数据库 · 支付 · 通知集成'],['관리자 화면 · SEO · GA','Admin screens · SEO · GA','管理后台 · SEO · GA'],['접속 가능한 웹','A live website','可访问的网站'],
+['범위 확정 후 고정 금액으로 견적','Fixed price once scope is agreed','范围确定后按固定金额报价'],['바이브코딩 마무리는 코드 점검 후 견적','Vibe-coding rescues are quoted after a code review','AI 编程收尾需先检查代码再报价'],
+['네이티브 앱은 협업 개발팀과 진행','Native apps are built with a partner dev team','原生 App 与合作开发团队共同进行'],['원격 기본 · 한 · 영 · 중 소통 가능','Remote by default · Korean, English and Chinese','默认远程 · 可用韩、英、中文沟通'],
+['해외 브랜드 한국 진출은','Global brands entering Korea:','海外品牌进入韩国：'],['Korea Launch 패키지','Korea Launch package','Korea Launch 套餐'],
+/* 견적 계산 */
+['무엇을 만드세요?','What are you building?','您要做什么？'],['웹앱 MVP','Web app MVP','Web App MVP'],['랜딩 · 소개 사이트','Landing / company site','落地页 · 介绍网站'],['화면설계 + 디자인','Screen spec + design','页面设计 + 视觉设计'],
+['진단 · IA 설계','Diagnosis · IA design','诊断 · IA 设计'],['바이브코딩 마무리','Vibe-coding rescue','AI 编程收尾'],['화면 수','Number of screens','页面数量'],['필요한 기능','Features you need','所需功能'],
+['로그인','Login','登录'],['결제','Payments','支付'],['관리자','Admin','管理后台'],['알림','Notifications','通知'],['앱 전환','App conversion','转为 App'],['다국어','Multilingual','多语言'],
+['예상 비용','Estimated cost','预计费用'],['예상 기간','Estimated timeline','预计周期'],['VAT 별도 · 예시 기준, 상담 후 확정','VAT excluded · example only, confirmed after consultation','不含增值税 · 仅供参考，咨询后确定'],['이 조건으로 상담','Ask with these options','按此条件咨询'],
+/* 사례 */
+['작업 사례','Our work','作品案例'],
+['카드를 누르면 프로젝트 상세를 볼 수 있어요. 고객사 산출물은 대외비라 일부만 공개하고, 자체 제작 콘셉트는 따로 표시했어요.','Tap a card to see the project. Client work is confidential, so only part of it is shown; our own concept work is labeled separately.','点击卡片可查看项目详情。客户成果属于保密资料，仅公开部分；自制概念作品另行标注。'],
+['건 · 콘셉트 3건',' · 3 concepts',' 个 · 概念作品 3 个'],['포트폴리오 전체 보기','View full portfolio','查看全部作品'],['← 홈으로','← Home','← 返回首页'],
+['고객사 산출물은 대외비라 일부만 공개합니다. 자체 제작 콘셉트는 따로 표시했어요.','Client work is confidential, so only part of it is shown. Our own concept work is labeled separately.','客户成果属于保密资料，仅公开部分。自制概念作品另行标注。'],
+['전체','All','全部'],['SaaS · 시스템','SaaS · systems','SaaS · 系统'],['모바일 · 앱','Mobile · apps','移动 · App'],['웹 · 플랫폼','Web · platforms','网页 · 平台'],['직접 구축','Built by BONDA','自主搭建'],['콘셉트','Concept','概念作品'],
+['비슷한 서비스를 만들고 싶으신가요?','Want to build something similar?','想做类似的服务吗？'],
+['말 한마디로 주문하는 시니어 주문 웹','A voice-ordering web app for seniors','一句话即可下单的老年人订购网页'],['24종 고객 화면','24 customer screens','24 种客户页面'],
+['AI 서비스','AI service','AI 服务'],['얼굴이 바뀌지 않는 AI 프로필 카메라','An AI profile camera that keeps your face your own','不改变长相的 AI 头像相机'],['1위 프로젝트 대상','1st place · project grand prize','第 1 名 项目大奖'],
+['AI가 제안하고 사람이 승인하는 QA SaaS','QA SaaS where AI proposes and people approve','AI 提议、人工审批的 QA SaaS'],['3개 서비스 영역','3 service areas','3 个服务模块'],
+['사내 시스템','Internal system','内部系统'],['저작권 정산 사내 시스템 전환','Moving copyright settlement into an internal system','版权结算转为内部系统'],['5일→2일 월 정산 기간','5→2 days monthly settlement','5天→2天 月度结算周期'],
+['B2B 플랫폼','B2B platform','B2B 平台'],['기업 급식 견적 · 주문 · 정산 플랫폼','Corporate catering quote, order & settlement platform','企业团餐报价 · 订购 · 结算平台'],['3종 어드민','3 admin consoles','3 种管理后台'],
+['B2B 매칭 마켓플레이스','B2B matching marketplace','B2B 匹配交易平台'],['MVP 3번 반복한 행사 견적 마켓플레이스','An event-quote marketplace refined over 3 MVPs','迭代 3 次 MVP 的活动报价交易平台'],['150건 2달 내 매칭','150 matches within 2 months','2 个月内匹配 150 单'],
+['글로벌 컨퍼런스 웹','Global conference site','国际会议网站'],['목표 135% 달성한 글로벌 컨퍼런스 웹','A global conference site that hit 135% of target','达成 135% 目标的国际会议网站'],['5,400명 총 참가자','5,400 total attendees','5,400 名参会者'],
+['매칭 플랫폼','Matching platform','匹配平台'],['기술인 매칭 플랫폼 웹 · 앱 리뉴얼','Skilled-trades matching platform web & app redesign','技术人员匹配平台网页 · App 改版'],['3자 양방향 매칭','3-sided two-way matching','三方双向匹配'],
+['핀테크 앱','Fintech app','金融科技 App'],['선정산 앱 정산 흐름 리뉴얼','Redesigning the settlement flow of an early-payout app','预结算 App 结算流程改版'],['1흐름 정산 통합','Settlement unified into 1 flow','结算整合为 1 个流程'],
+['스타트업 B2B 고객 발굴 CRM','B2B lead-generation CRM for startups','初创企业 B2B 客户开发 CRM'],['1개월 상위 → 상세 기획','1 month from high-level to detailed planning','1 个月 从概要到详细策划'],
+['BI 대시보드','BI dashboard','BI 仪表盘'],['패션 광고주 캠페인 성과 리포트','Campaign performance reports for fashion advertisers','时尚广告主活动效果报告'],['3단계 리포트 구조','3-level report structure','3 层报告结构'],
+['이벤트 페이지','Event page','活动页面'],['술값 지도 앱 제보 이벤트','User-report event for a bar-price map app','酒价地图 App 用户投稿活动'],['전환 맛집 → 술집','Pivot: restaurants → bars','转型 餐厅 → 酒吧'],
+['앱 + 반응형 웹','App + responsive web','App + 响应式网页'],['위치 기반 동네 공동구매','Location-based neighborhood group buying','基于位置的社区团购'],['3자 관점 설계','Designed for 3 user roles','三方视角设计'],
+['반응형 웹','Responsive web','响应式网页'],['스포츠 협회 · 선수 통합 웹사이트','Unified website for sports associations and athletes','体育协会 · 运动员综合网站'],['통합 협회 · 선수 정보','Unified association & athlete info','整合协会 · 运动员信息'],
+['모바일 앱','Mobile app','移动 App'],['실력 · 위치로 찾는 골프 매칭 앱','A golf partner app matched by skill and location','按水平和位置匹配的高尔夫 App'],['매너 지수 신뢰 설계','Etiquette score built for trust','礼仪指数 信任设计'],
+['구독 플랫폼','Subscription platform','订阅平台'],['투자 리서치 구독 플랫폼','Investment research subscription platform','投资研究订阅平台'],['1,500명 베타 방문자','1,500 beta visitors','1,500 名 Beta 访客'],
+['웹','Web','网页'],['메타버스 컨퍼런스 브랜딩 · 홈페이지','Metaverse conference branding & website','元宇宙会议品牌 · 官网'],['2배 홈페이지 트래픽','2× website traffic','官网流量 2 倍'],
+['콘셉트 데모','Concept demo','概念演示'],['3개 국어 기관 웹사이트','Trilingual institutional website','三语机构网站'],['3개 언어','3 languages','3 种语言'],
+['콘셉트 샘플','Concept sample','概念样例'],['설문 결과 인포그래픽 키트','Survey results infographic kit','问卷结果信息图套件'],['규칙 문항 유형별','Rules per question type','按题型制定规则'],
+['콘셉트 시안','Concept draft','概念方案'],['AI 채팅 앱 UX','AI chat app UX','AI 聊天 App UX'],['상태 규칙 정리','State rules defined','状态规则梳理'],
+/* 후기 */
+['대표님들이 직접 남긴 평가','Reviews written by our clients','客户亲自留下的评价'],
+['위시켓에서 프로젝트를 마친 클라이언트가 남긴 실제 평가예요. 회사명은 비공개로 처리했어요.','Real reviews from clients who finished projects with us on Wishket, translated from Korean. Company names are withheld.','在 Wishket 完成项目的客户留下的真实评价（译自韩语）。公司名称已隐去。'],
+['평가 5건 · 계약 7건','5 reviews · 7 contracts','5 条评价 · 7 份合同'],['전문성 5.0','Expertise 5.0','专业性 5.0'],['만족도 5.0','Satisfaction 5.0','满意度 5.0'],['의사소통 5.0','Communication 5.0','沟通 5.0'],['일정 준수 5.0','On schedule 5.0','按时交付 5.0'],['적극성 5.0','Proactiveness 5.0','积极性 5.0'],
+['기술력과 소통 방식 모두에서 매우 만족스러운 팀이었습니다. 개발에 대한 지식이 거의 없는 상태였지만, 제 머릿속에만 있던 아이디어를 정확히 이해하고 실제 서비스로 구현해 주셨습니다. 설명이 명확하고 소통이 원활해 초보 창업자도 안심하고 진행할 수 있었습니다.',
+ 'Very satisfied with both the technical skill and the way they communicated. I knew almost nothing about development, but they understood the idea that only existed in my head and turned it into a real service. Clear explanations and smooth communication meant even a first-time founder could move ahead with confidence.',
+ '技术能力和沟通方式都非常令人满意。我几乎不懂开发，但他们准确理解了只存在于我脑海中的想法，并把它做成了真正的服务。说明清晰、沟通顺畅，即使是初次创业也能放心推进。'],
+['25년 경력동안 역대급 기획자입니다. 더이상 말이 필요 없네요. 강추!!','The best planner I’ve seen in my 25-year career. Nothing more to say. Highly recommended!!','25 年职业生涯中见过最出色的策划。无需多言，强烈推荐！！'],
+['두번째 프로젝트 같이 하게 된 프로젝트. 역시나 잘 마무리 해주었습니다. 다음에 또 프로젝트 하게 되면 고민 없이 찾게 될 것 같습니다.','Our second project together, and once again it was wrapped up well. Next time we have a project, we’ll come back without a second thought.','这是我们合作的第二个项目，依然完成得很好。下次有项目时一定会毫不犹豫地再来找。'],
+['애초에 하자가 없는 결과물을 제공합니다.','Delivers work with no defects in the first place.','交付的成果从一开始就没有瑕疵。'],
+['프로젝트에 대해 정확히 이해하려고 노력하는 모습을 보였으며 충분한 소통으로 만족할 만한 결과를 얻을 수 있었습니다. 다음에 기회가 되면 다시 일할 수 있었으면 좋겠습니다.','Made a real effort to understand the project precisely, and thorough communication led to a result we were happy with. I hope we get to work together again.','努力准确理解项目，充分的沟通带来了令人满意的结果。希望有机会再次合作。'],
+['짧은 일정임에도 불구하고 빠르게 업무를 진행해 주셔서 작업이 빨리 마무리되었으며, 추가로 전달드린 업무도 성실하게 작업해 주셨습니다. 앞으로 기회가 된다면 같이 일하고 싶은 기획자입니다.','Despite a tight schedule the work moved fast and finished early, and the extra tasks we added were handled carefully too. A planner I’d want to work with again.','尽管日程紧张，仍快速推进并提前完成，追加的工作也认真完成。是今后有机会还想合作的策划。'],
+['초기 창업자','Early-stage founder','初创创业者'],['앱 서비스 구축','App service build','App 服务搭建'],['XR 기술 기업','XR tech company','XR 技术企业'],['서비스 기획','Service planning','服务策划'],
+['재의뢰 프로젝트','Repeat project','再次委托项目'],['하자보수 평가','Warranty review','售后维护评价'],['엔지니어링 기업','Engineering company','工程企业'],['콘텐츠 기업','Content company','内容企业'],['기간제 기획','Contract planning','短期策划'],
+['출처: 위시켓 파트너 프로필 클라이언트 평가 (2024 – 2025)','Source: Wishket partner profile client reviews (2024 – 2025)','来源：Wishket 合作伙伴主页客户评价（2024 – 2025）'],
+/* 약속 · 진행 */
+['외주 맡길 때 가장 걱정되는 것, 먼저 약속드려요','What people worry about most when outsourcing — here’s our promise','外包时最担心的事，我们先作出承诺'],
+['#오픈 후 오류','#Bugs after launch','#上线后的错误'],['오픈하고 나서 문제가 생기면요?','What if something breaks after launch?','上线后出现问题怎么办？'],
+['검수 후 30일 동안 발견된 오류는 무상으로 고쳐 드려요. 이후에는 필요한 만큼만 유지보수를 이어갈 수 있어요.','Bugs found within 30 days of sign-off are fixed for free. After that, you can continue maintenance only as needed.','验收后 30 天内发现的错误免费修复。之后可按需继续维护。'],
+['#소통','#Communication','#沟通'],['중간에 담당자가 바뀌진 않나요?','Will my contact person change midway?','中途会更换负责人吗？'],
+['처음 상담한 대표가 기획부터 오픈까지 직접 맡아요. 매주 결과를 보여드리고 바로 반영해요.','The founder you first talk to handles everything from planning to launch, shows you progress every week and applies feedback right away.','首次咨询的负责人亲自负责从策划到上线的全过程，每周展示成果并及时修改。'],
+['#비용 · 소유권','#Cost · ownership','#费用 · 所有权'],['견적이 계속 늘어나진 않나요?','Will the quote keep growing?','报价会不断增加吗？'],
+['범위를 문서로 확정한 뒤 고정 금액으로 진행해요. 소스 코드 · 계정 · 문서는 전부 고객 소유예요.','We agree on scope in writing and work at a fixed price. Source code, accounts and documents all belong to you.','以书面形式确定范围后按固定金额进行。源代码、账号和文档全部归客户所有。'],
+['상담','Consult','咨询'],['문의 후 무료 상담','Free consultation after you reach out','联系后免费咨询'],['견적 확정','Fix the quote','确定报价'],['범위 · 일정 · 금액 문서화','Scope, schedule and price in writing','范围 · 日程 · 金额书面化'],
+['설계','Spec','设计'],['플로우 · 화면설계서 합의','Agree on flows and screen specs','确认流程与页面设计书'],['디자인 · 개발','Design · build','设计 · 开发'],['주 1회 결과 공유','Weekly progress updates','每周分享一次成果'],
+['오픈 · 인계','Launch · handover','上线 · 交接'],['배포와 원본 전달','Deployment and source handover','部署并交付源文件'],['아임웹','imweb','imweb'],
+['아직 고민 중이시라면, 견적부터 받아 보세요','Still deciding? Start with a quote','还在犹豫？先获取报价吧'],['아이디어 한 줄만 있어도 괜찮아요. 영업일 하루 안에 회신드려요.','One line about your idea is enough. We reply within one business day.','只有一句想法也没关系。我们会在一个工作日内回复。'],['무료 상담 신청','Request a free consultation','申请免费咨询'],
+/* FAQ */
+['자주 묻는 질문','FAQ','常见问题'],
+['개발을 몰라도 맡길 수 있나요?','Can I work with you if I don’t know development?','不懂开发也可以委托吗？'],['네. 결정하실 것만 쉬운 말로 여쭤보고, 매주 화면으로 보여드립니다.','Yes. We only ask you about decisions, in plain language, and show you real screens every week.','可以。我们只用通俗的语言询问需要您决定的事项，并每周展示实际画面。'],
+['Lovable · Cursor로 만든 코드도 봐 주시나요?','Will you look at code built with Lovable or Cursor?','用 Lovable · Cursor 做的代码也能看吗？'],['네. 먼저 점검하고, 고칠지 다시 만들지 솔직하게 말씀드립니다.','Yes. We review it first and tell you honestly whether to fix it or rebuild.','可以。我们先检查，再坦诚告诉您是修改还是重做。'],
+['앱스토어에도 올릴 수 있나요?','Can it go on the app stores?','可以上架应用商店吗？'],['휴대폰에 설치하는 앱 형태는 바로 가능하고, 스토어 출시는 상담 때 방법을 정합니다.','An app people install on their phone is possible right away; how to release it on the stores is decided during consultation.','可安装在手机上的 App 形式可以直接实现，商店上架方式在咨询时确定。'],
+['지원사업 · 투자 발표용으로 급하게 필요해요','I need it fast for a grant or investor pitch','政府扶持或融资路演急需'],['일정에 맞춰 시연 가능한 범위부터 먼저 만듭니다. 문의 때 날짜를 꼭 적어 주세요.','We build a demo-ready scope first to meet your date. Please include the date when you get in touch.','我们会按日程先做出可演示的范围。联系时请务必写明日期。'],
+['세금계산서 발행되나요?','Do you issue tax invoices?','可以开具税务发票吗？'],['네. 사업자로 계약하고 세금계산서를 발행합니다.','Yes. We contract as a registered Korean business and issue tax invoices.','可以。我们以韩国注册企业身份签约并开具税务发票。'],
+['한국어를 못해도 진행할 수 있나요?','Can we work together without speaking Korean?','不会韩语也可以合作吗？'],
+['네. 상담부터 주간 공유, 운영 인계까지 영어 · 중국어로 진행할 수 있어요. 한국 고객이 보는 화면 문구는 한국어로 다듬어 드립니다.','Yes. Consultation, weekly updates and handover can all be in English or Chinese. Text your Korean customers see is polished in natural Korean.','可以。从咨询、每周进度分享到运营交接，都可以用英语或中文进行。面向韩国客户的页面文案会用自然的韩语润色。'],
+['PG 심사에서 반려되면 어떻게 하나요?','What if the payment gateway (PG) review rejects us?','如果 PG（支付网关）审核被拒怎么办？'],
+['반려 사유에 맞춰 사이트 표기 · 정책 페이지 · 화면을 수정하고 재심사까지 함께합니다. PG사마다 기준이 달라 통과를 보장하지는 않지만, 자주 반려되는 항목은 처음부터 갖춰 둡니다.','We fix site notices, policy pages and screens to address the rejection reasons and stay with you through re-review. Each PG has its own criteria so approval isn’t guaranteed, but the most common rejection items are covered from the start.','我们会根据拒绝原因修改网站标识、政策页面和画面，并陪同完成再次审核。各 PG 公司标准不同，无法保证通过，但常见的拒绝项会从一开始就准备好。'],
+['카페24 · 아임웹 같은 쇼핑몰 빌더로도 되나요?','Can you use store builders like Cafe24 or imweb?','可以用 Cafe24、imweb 等网店建站工具吗？'],
+['네. 상품 수와 운영 방식에 따라 빌더가 더 빠르고 저렴할 수 있어요. 빌더와 직접 구축 중 맞는 방법을 상담 때 비교해서 추천드립니다.','Yes. Depending on your product count and how you operate, a builder can be faster and cheaper. We compare a builder with a custom build during consultation and recommend the right fit.','可以。根据商品数量和运营方式，建站工具可能更快、更便宜。咨询时我们会比较建站工具与定制开发，推荐合适的方案。'],
+/* 문의 */
+['한 줄만 적어 주셔도 됩니다','One line is enough','写一句话就可以'],['영업일 하루 안에 회신','Reply within one business day','一个工作日内回复'],['첫 상담 무료','First consultation is free','首次咨询免费'],['아이디어는 외부에 공유하지 않아요','Your idea stays confidential','您的想法不会对外分享'],
+['이메일','Email','邮箱'],['카카오톡으로 바로 문의하기','Message us on KakaoTalk','通过 KakaoTalk 直接咨询'],['카카오톡 오픈채팅을 시작해 보세요. 링크를 선택하면 카카오톡이 실행됩니다.','Start a KakaoTalk open chat. Tapping the link opens KakaoTalk.','开始 KakaoTalk 开放聊天。点击链接即可打开 KakaoTalk。'],
+['본다 | 카카오톡 오픈채팅','BONDA | KakaoTalk open chat','BONDA | KakaoTalk 开放聊天'],
+['이름 *','Name *','姓名 *'],['연락처 *','Contact *','联系方式 *'],['이메일 · 전화','email or phone','邮箱 · 电话'],['맡기고 싶은 일 *','What you need *','需要的服务 *'],
+['이름','Name','姓名'],['연락처','Contact','联系方式'],['맡기고 싶은 일','What you need','需要的服务'],['내용','Message','内容'],
+['화면설계 · Figma 디자인','Screen spec · Figma design','页面设计 · Figma 设计'],['MVP 개발 · 오픈','MVP build · launch','MVP 开发 · 上线'],['바이브코딩 마무리 · 배포','Vibe-coding rescue · deploy','AI 编程收尾 · 部署'],
+['앱 형태로 만들기','Make it an app','做成 App'],['운영 서비스 개선','Improve a live service','改进已上线的服务'],['해외 브랜드 한국 진출 (Korea Launch)','Global brand entering Korea (Korea Launch)','海外品牌进入韩国（Korea Launch）'],['아직 모르겠어요','Not sure yet','还不确定'],
+['예산','Budget','预算'],['선택','Select','请选择'],['100만 원 미만','Under ₩1M','100万韩元以下'],['500만 원 이상','₩5M or more','500万韩元以上'],['희망 일정','Target date','期望日程'],
+['상담 언어','Language','咨询语言'],['한국어','Korean','韩语'],['내용 *','Message *','内容 *'],['만들어 둔 링크가 있다면 함께','include any links you already have','如有已做好的链接请一并附上'],
+['예: 3월 오픈','e.g. launch in March','例：3 月上线'],['어떤 서비스인지 편하게 적어 주세요.','Tell us about your service in your own words.','请随意描述您的服务。'],
+['상담 신청하기','Send request','提交咨询申请'],['보내는 중…','Sending…','发送中…'],['접수 완료','Sent','已提交'],
+['상담 신청이 접수됐어요. 영업일 하루 안에 연락드릴게요.','Your request is in. We’ll get back to you within one business day.','已收到您的咨询申请，我们会在一个工作日内联系您。'],
+['지금 이 화면에서는 바로 전송이 안 돼요. 아래 내용을 복사해 보내 주세요.','We couldn’t send it from here. Please copy the text below and send it to us.','当前页面无法直接发送。请复制以下内容发送给我们。'],
+['내용 복사','Copy text','复制内容'],['복사했어요','Copied','已复制'],['위 내용을 직접 복사해 주세요','Please copy the text above manually','请手动复制上方内容'],['카카오톡으로 보내기','Send via KakaoTalk','通过 KakaoTalk 发送'],['메일 앱으로 열기','Open in mail app','用邮件应用打开'],
+['받는 곳: bonda.contact@gmail.com','To: bonda.contact@gmail.com','收件人：bonda.contact@gmail.com'],
+['웹앱 기획 · 디자인 · 개발','Web app planning · design · development','Web App 策划 · 设计 · 开发'],['상호 BONDA(본다)','BONDA','BONDA'],['이메일 bonda.contact@gmail.com','Email bonda.contact@gmail.com','邮箱 bonda.contact@gmail.com'],
+/* 문의서에 자동으로 붙는 패키지 이름 */
+['PACKAGE 01 진단 & IA','PACKAGE 01 Diagnosis & IA','PACKAGE 01 诊断 & IA'],['PACKAGE 02 화면설계 & Figma','PACKAGE 02 Screen spec & Figma','PACKAGE 02 页面设计 & Figma'],
+['Korea Launch (해외 브랜드)','Korea Launch (global brands)','Korea Launch（海外品牌）'],['KOREA ENTRY 한국 시장 진출 패키지','KOREA ENTRY · Korea market entry package','KOREA ENTRY 韩国市场进入套餐'],
+['KOREA COMMERCE 한국 판매 시작 패키지','KOREA COMMERCE · Start selling in Korea','KOREA COMMERCE 韩国销售启动套餐'],['KOREA GROWTH 한국 운영 · 성장 패키지','KOREA GROWTH · Korea operations & growth','KOREA GROWTH 韩国运营 · 增长套餐'],
+['KOREA LAUNCH 올인원 패키지','KOREA LAUNCH · All-in-one package','KOREA LAUNCH 一站式套餐']
+];
+const H={h1:{en:'The service you want to build,<br><em>actually launched</em>',zh:'您想做的服务，<br>我们帮您<em>真正上线</em>'}};
+const M={en:new Map(),zh:new Map()};D.forEach(([k,e,z])=>{M.en.set(k,e);M.zh.set(k,z)});
+/* 금액: 만 원 → ₩ (EN) / 万韩元 (中文) */
+const W=a=>{const n=+String(a).replace(/,/g,'');return n>=100?'₩'+(+(n/100).toFixed(2))+'M':'₩'+n*10+'K'};
+const RX=[
+ [/^(\d[\d,]*)만 원 ~$/,(a)=>({en:'From '+W(a),zh:a+'万韩元起'})],
+ [/^(\d[\d,]*) – (\d[\d,]*)만 원$/,(a,b)=>({en:W(a)+' – '+W(b),zh:a+' – '+b+'万韩元'})],
+ [/^(약 )?(\d+) – (\d+)주$/,(p,a,b)=>({en:(p?'About ':'')+a+' – '+b+' weeks',zh:(p?'约 ':'')+a+' – '+b+' 周'})],
+ [/^(\d+)개$/,(a)=>({en:a+' screens',zh:a+' 个页面'})],
+ [/^(.+) 화면$/,(a)=>({en:tr(a)+' screen',zh:tr(a)+' 页面'})]];
+const KO=/[가-힣]/,LS='bonda-global-lang',HL={ko:'ko',en:'en',zh:'zh-Hans'};
+let L='ko';
+const tr=s=>{
+  if(L==='ko'||!KO.test(s))return s;const m=M[L];if(m.has(s))return m.get(s);
+  for(const [r,fn] of RX){const x=s.match(r);if(x)return fn(...x.slice(1))[L]}
+  if(s.includes(' · ')){let hit=0;const o=s.split(' · ').map(x=>{const t=tr(x);if(t!==x)hit++;return t});if(hit)return o.join(' · ')}
+  return s};
+/* 텍스트 노드 · 속성 바꾸기 (원문은 기억해 두었다가 KO로 돌아갈 때 복원) */
+const ORIG=new WeakMap(),SET=new WeakMap(),AO=new WeakMap(),HO=new WeakMap(),ATTRS=['placeholder','aria-label','alt','title'];
+const SKIP='script,style,#workpage,.lang,.krnote';
+const doText=n=>{
+  if(ORIG.get(n)===undefined||n.nodeValue!==SET.get(n))ORIG.set(n,n.nodeValue);
+  const o=ORIG.get(n),t=o.trim();let v=o;
+  if(t&&KO.test(t)){const r=tr(t);if(r!==t)v=o.replace(t,()=>r)}
+  SET.set(n,v);if(n.nodeValue!==v)n.nodeValue=v};
+const doEl=el=>{
+  const k=el.dataset.i18n;
+  if(k&&H[k]){if(!HO.has(el))HO.set(el,el.innerHTML);const v=L==='ko'?HO.get(el):H[k][L];if(el.innerHTML!==v)el.innerHTML=v}
+  ATTRS.forEach(a=>{if(!el.hasAttribute(a))return;let m=AO.get(el);if(!m){m={};AO.set(el,m)}
+    const cur=el.getAttribute(a);if(!(a in m)||cur!==m[a].set)m[a]={o:cur};const v=tr(m[a].o);m[a].set=v;if(cur!==v)el.setAttribute(a,v)})};
+const walk=root=>{
+  if(root.nodeType===3){if(!root.parentElement||!root.parentElement.closest(SKIP))doText(root);return}
+  if(root.nodeType!==1||root.closest(SKIP))return;
+  doEl(root);root.querySelectorAll('*').forEach(el=>{if(!el.closest(SKIP))doEl(el)});
+  const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:n=>n.parentElement.closest(SKIP)?2:1});
+  let n;while(n=w.nextNode())doText(n)};
+let T0=null;
+const set=(l,user)=>{
+  L=M[l]?l:'ko';document.documentElement.lang=HL[L];
+  if(T0===null)T0=document.title;document.title=tr(T0);
+  walk(document.body);
+  document.querySelectorAll('nav .lang button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===L));
+  try{localStorage.setItem(LS,L)}catch(e){}
+  /* 상담 언어 선택도 맞춰 두기 (직접 고른 값이 있으면 그대로) */
+  const lg=document.getElementById('lg');
+  if(lg&&(user||lg.value==='한국어'))lg.value={ko:'한국어',en:'English',zh:'中文'}[L];
+};
+/* 처음 언어: ?lang= → 지난번 선택 → 브라우저 언어 */
+{const q=(new URLSearchParams(location.search).get('lang')||'').toLowerCase();
+ const fromQ={ko:'ko','한국어':'ko',en:'en',english:'en',zh:'zh','中文':'zh'}[q];
+ let l=fromQ;if(!l){try{l=localStorage.getItem(LS)}catch(e){}}
+ if(!l||!(l==='ko'||M[l])){const n=(navigator.language||'ko').toLowerCase();l=n.startsWith('ko')?'ko':n.startsWith('zh')?'zh':'en'}
+ L=l}
+document.addEventListener('DOMContentLoaded',()=>{
+  set(L);
+  new MutationObserver(rs=>{if(L==='ko')return;rs.forEach(r=>{if(r.type==='characterData')walk(r.target);else r.addedNodes.forEach(walk)})})
+    .observe(document.body,{childList:true,subtree:true,characterData:true});
+  document.querySelector('nav .lang').addEventListener('click',e=>{const b=e.target.closest('button');if(b)set(b.dataset.l,true)});
+});
+return {tr,lang:()=>L,p:(ko,en,zh)=>({ko,en,zh})[L]};
+})();
+</script>
 <script>
 {
 const EMAIL='bonda.contact@gmail.com';
@@ -1038,7 +1269,7 @@ const calc=()=>{
   document.getElementById('eScrO').textContent=n+'개';
   document.getElementById('eCost').textContent=`${fmt(lo)} – ${fmt(hi)}만 원`;
   document.getElementById('eWk').textContent=`약 ${wl} – ${wh}주`;
-  estText=`[예상 견적] ${t.n} · 화면 ${n}개 · ${fs.map(x=>x.n).join(', ')||'추가 기능 없음'} → ${fmt(lo)} – ${fmt(hi)}만 원, ${wl} – ${wh}주\n\n`;
+  estText=`[${BI.p('예상 견적','Estimate','预估报价')}] ${BI.tr(t.n)} · ${BI.tr(n+'개')} · ${fs.map(x=>BI.tr(x.n)).join(', ')||BI.p('추가 기능 없음','no extra features','无附加功能')} → ${BI.tr(`${fmt(lo)} – ${fmt(hi)}만 원`)}, ${BI.tr(`${wl} – ${wh}주`)}\n\n`;
   return t;
 };
 [eType,eFt].forEach(el=>el.addEventListener('change',calc));eScr.addEventListener('input',calc);calc();
@@ -1050,14 +1281,14 @@ const setType=v=>{const x=[...f.querySelectorAll('[name=tp]')].find(i=>i.value==
 const prepend=line=>{if(!f.ms.value.includes(line.trim()))f.ms.value=line+f.ms.value};
 document.getElementById('sits').addEventListener('click',e=>{
   const b=e.target.closest('.sit');if(!b)return;const s=S[+b.dataset.i];
-  setType(s[3]);prepend(`지금 상황: ${s[0]} — ${s[1]}\n\n`);
+  setType(s[3]);prepend(`${BI.p('지금 상황','Situation','目前情况')}: ${BI.tr(s[0])} — ${BI.tr(s[1])}\n\n`);
   document.getElementById('request').scrollIntoView();f.ms.focus({preventScroll:true});
 });
-document.querySelectorAll('[data-pkg]').forEach(a=>a.addEventListener('click',()=>{setType(PK[a.dataset.pkg]);if(a.dataset.lang)f.lg.value=a.dataset.lang;prepend(`관심 패키지: ${PKN[a.dataset.pkg]}\n\n`)}));
+document.querySelectorAll('[data-pkg]').forEach(a=>a.addEventListener('click',()=>{setType(PK[a.dataset.pkg]);if(a.dataset.lang)f.lg.value=a.dataset.lang;prepend(`${BI.p('관심 패키지','Package of interest','感兴趣的套餐')}: ${BI.tr(PKN[a.dataset.pkg])}\n\n`)}));
 /* 해외 브랜드 랜딩(global/)에서 넘어온 경우: ?pkg=4&lang=English#request */
 const QS=new URLSearchParams(location.search);
-const applyQS=()=>{const pk=QS.get('pkg'),lg=QS.get('lang');if(PK[pk]){setType(PK[pk]);prepend(`관심 패키지: ${PKN[pk]}\n\n`)}if(lg&&[...f.lg.options].some(o=>o.value===lg))f.lg.value=lg};
-document.getElementById('eGo').addEventListener('click',()=>{const t=calc();setType(t.tp);if(eFt.querySelector('input[value=app]').checked)setType(T[4]);if(!f.ms.value.includes('[예상 견적]'))f.ms.value=estText+f.ms.value});
+const applyQS=()=>{const pk=QS.get('pkg'),lg=QS.get('lang');if(PK[pk]){setType(PK[pk]);prepend(`${BI.p('관심 패키지','Package of interest','感兴趣的套餐')}: ${BI.tr(PKN[pk])}\n\n`)}if(lg&&[...f.lg.options].some(o=>o.value===lg))f.lg.value=lg};
+document.getElementById('eGo').addEventListener('click',()=>{const t=calc();setType(t.tp);if(eFt.querySelector('input[value=app]').checked)setType(T[4]);if(!f.ms.value.includes(estText.split(']')[0]+']'))f.ms.value=estText+f.ms.value});
 const KEY='bonda-request-draft';
 const val=()=>({nm:f.nm.value.trim(),ct:f.ct.value.trim(),bd:f.bd.value,dt:f.dt.value.trim(),lg:f.lg.value,ms:f.ms.value.trim(),tp:[...f.querySelectorAll('[name=tp]:checked')].map(i=>i.value)});
 try{const d=JSON.parse(localStorage.getItem(KEY)||'null');if(d){['nm','ct','bd','dt','lg','ms'].forEach(k=>{if(d[k])f.elements[k].value=d[k]});(d.tp||[]).forEach(setType)}}catch(e){}
@@ -1068,7 +1299,7 @@ f.addEventListener('submit',async e=>{
   e.preventDefault();const v=val(),miss=[];
   if(document.getElementById('hp').value)return;
   if(!v.nm)miss.push('이름');if(!v.ct)miss.push('연락처');if(!v.tp.length)miss.push('맡기고 싶은 일');if(!v.ms)miss.push('내용');
-  if(miss.length){err.textContent=miss.join(', ')+'을(를) 적어 주세요.';out.classList.remove('on');return}
+  if(miss.length){const m=miss.map(BI.tr).join(', ');err.textContent=BI.p(m+'을(를) 적어 주세요.','Please fill in: '+m,'请填写：'+m);out.classList.remove('on');return}
   err.textContent='';
   body=`안녕하세요, BONDA에 문의드립니다.\n\n이름: ${v.nm}\n연락처: ${v.ct}\n맡기고 싶은 일: ${v.tp.join(', ')}\n예산: ${v.bd||'미정'}\n희망 일정: ${v.dt||'미정'}\n상담 언어: ${v.lg}\n\n${v.ms}`;
   const btn=document.getElementById('send'),ok=document.getElementById('ok');
