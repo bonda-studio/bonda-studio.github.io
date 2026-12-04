@@ -83,6 +83,15 @@ nav .btn{min-height:42px;padding:0 18px;font-size:15px;white-space:nowrap}
 @media(max-width:980px){.sits{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:460px){.sits{grid-template-columns:minmax(0,1fr)}}
 
+/* 해외 브랜드 */
+nav .links a.gl-nav small{font-size:11px;font-weight:700;color:var(--redt);margin-left:4px}
+.gl-strip{margin-top:12px;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:18px;align-items:center;text-decoration:none;background:var(--ink);color:var(--bg);border-radius:16px;padding:18px 22px;transition:transform .15s}
+.gl-strip:hover{transform:translateY(-2px)}
+.gl-strip .n{font-size:12px;font-weight:900;letter-spacing:.08em;background:var(--red);color:#fff;padding:4px 10px;border-radius:999px}
+.gl-strip .t b{display:block;font-size:17px}.gl-strip .t span{font-size:14px;opacity:.75}
+.gl-strip em{font-style:normal;font-size:14px;font-weight:700;white-space:nowrap}.gl-strip em::after{content:" →";color:#9EA0FF}
+@media(max-width:640px){.gl-strip{grid-template-columns:minmax(0,1fr);gap:8px}.gl-strip .n{justify-self:start}}
+
 /* 가격 */
 .pk{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:36px}
 .pc{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:26px;display:flex;flex-direction:column;gap:12px}
@@ -478,7 +487,7 @@ footer .logo{font-size:17px;color:var(--ink)}
 
 <nav><div class="wrap">
   <a class="logo" href="#top" aria-label="BONDA 홈"><span class="wm">BONDA<small>본다</small></span></a>
-  <div class="links"><a href="#who">상황별 안내</a><a href="#pricing">가격</a><a href="#portfolio">포트폴리오</a><a href="#reviews">고객 후기</a><a href="#process">진행 방식</a></div>
+  <div class="links"><a href="#who">상황별 안내</a><a href="global/" class="gl-nav">해외 브랜드<small>Global</small></a><a href="#pricing">가격</a><a href="#portfolio">포트폴리오</a><a href="#reviews">고객 후기</a><a href="#process">진행 방식</a></div>
   <a class="btn kk navk" href="#" data-kakao hidden>카카오톡 문의</a><a class="btn p" href="#request">무료 상담</a>
 </div></nav>
 
@@ -518,6 +527,7 @@ footer .logo{font-size:17px;color:var(--ink)}
   <h2>대표님, 지금 어떤 상황이세요?</h2>
   <p class="lead">해당하는 카드를 누르면 바로 상담 신청으로 이어집니다.</p>
   <div class="sits" id="sits"></div>
+  <a class="gl-strip" href="global/"><span class="n">GLOBAL</span><span class="t"><b>해외 브랜드 · 외국인 창업자예요</b><span>한국 법인 설립 후 홈페이지 · 쇼핑몰 · 운영까지 · Korea Launch</span></span><em>해외 브랜드 안내 보기</em></a>
 </div></section>
 
 <section class="band" id="pricing"><div class="wrap">
@@ -551,7 +561,7 @@ footer .logo{font-size:17px;color:var(--ink)}
       <a class="btn g" href="#request" data-pkg="3">이 패키지로 상담</a>
     </article>
   </div>
-  <div class="pnote"><span>범위 확정 후 고정 금액으로 견적</span><span>바이브코딩 마무리는 코드 점검 후 견적</span><span>네이티브 앱은 협업 개발팀과 진행</span><span>원격 기본 · 영어 소통 가능</span></div>
+  <div class="pnote"><span>범위 확정 후 고정 금액으로 견적</span><span>바이브코딩 마무리는 코드 점검 후 견적</span><span>네이티브 앱은 협업 개발팀과 진행</span><span>원격 기본 · 한 · 영 · 중 소통 가능</span><span>해외 브랜드 한국 진출은 <a href="global/">Korea Launch 패키지</a></span></div>
 
   <div class="est" id="estimate">
     <div class="in">
@@ -631,6 +641,9 @@ footer .logo{font-size:17px;color:var(--ink)}
     <details><summary>앱스토어에도 올릴 수 있나요?</summary><p>휴대폰에 설치하는 앱 형태는 바로 가능하고, 스토어 출시는 상담 때 방법을 정합니다.</p></details>
     <details><summary>지원사업 · 투자 발표용으로 급하게 필요해요</summary><p>일정에 맞춰 시연 가능한 범위부터 먼저 만듭니다. 문의 때 날짜를 꼭 적어 주세요.</p></details>
     <details><summary>세금계산서 발행되나요?</summary><p>네. 사업자로 계약하고 세금계산서를 발행합니다.</p></details>
+    <details><summary>한국어를 못해도 진행할 수 있나요? <small lang="en">Can we work in English or Chinese?</small></summary><p>네. 상담부터 주간 공유, 운영 인계까지 영어 · 중국어로 진행할 수 있어요. 한국 고객이 보는 화면 문구는 한국어로 다듬어 드립니다.</p></details>
+    <details><summary>PG 심사에서 반려되면 어떻게 하나요?</summary><p>반려 사유에 맞춰 사이트 표기 · 정책 페이지 · 화면을 수정하고 재심사까지 함께합니다. PG사마다 기준이 달라 통과를 보장하지는 않지만, 자주 반려되는 항목은 처음부터 갖춰 둡니다.</p></details>
+    <details><summary>카페24 · 아임웹 같은 쇼핑몰 빌더로도 되나요?</summary><p>네. 상품 수와 운영 방식에 따라 빌더가 더 빠르고 저렴할 수 있어요. 빌더와 직접 구축 중 맞는 방법을 상담 때 비교해서 추천드립니다.</p></details>
   </div>
 </div></section>
 
@@ -651,6 +664,7 @@ footer .logo{font-size:17px;color:var(--ink)}
       <div><label for="bd">예산</label><select id="bd" name="bd"><option value="">선택</option><option>100만 원 미만</option><option>100 – 300만 원</option><option>300 – 500만 원</option><option>500만 원 이상</option><option>아직 모르겠어요</option></select></div>
       <div><label for="dt">희망 일정</label><input id="dt" name="dt" placeholder="예: 3월 오픈"></div>
     </div>
+    <div class="row"><div><label for="lg">상담 언어 <small>Language</small></label><select id="lg" name="lg"><option>한국어</option><option value="English">English</option><option value="中文">中文</option></select></div></div>
     <div><label for="ms">내용 * <small>만들어 둔 링크가 있다면 함께</small></label><textarea id="ms" name="ms" required placeholder="어떤 서비스인지 편하게 적어 주세요."></textarea></div>
     <p class="err" id="err" role="alert"></p>
     <input type="text" name="_honey" id="hp" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true">
@@ -703,9 +717,9 @@ document.getElementById('revs').innerHTML=REVIEWS.map(r=>`<figure class="rv${r.b
  let k=0;const show=n=>{k=n;st.querySelectorAll('img').forEach((im,i)=>im.classList.toggle('on',i===k));dt.querySelectorAll('i').forEach((d,i)=>d.classList.toggle('on',i===k));document.getElementById('pfUrl').textContent=P[k][1];document.getElementById('pfCap').textContent=P[k][2]};
  if(!matchMedia('(prefers-reduced-motion: reduce)').matches)setInterval(()=>show((k+1)%P.length),3200);}
 /* 문의 유형 */
-const T=['진단 · IA 설계','화면설계 · Figma 디자인','MVP 개발 · 오픈','바이브코딩 마무리 · 배포','앱 형태로 만들기','운영 서비스 개선','아직 모르겠어요'];
-const PK={1:'진단 · IA 설계',2:'화면설계 · Figma 디자인',3:'MVP 개발 · 오픈'};
-const PKN={1:'PACKAGE 01 진단 & IA',2:'PACKAGE 02 화면설계 & Figma',3:'PACKAGE 03 MVP'};
+const T=['진단 · IA 설계','화면설계 · Figma 디자인','MVP 개발 · 오픈','바이브코딩 마무리 · 배포','앱 형태로 만들기','운영 서비스 개선','해외 브랜드 한국 진출 (Korea Launch)','아직 모르겠어요'];
+const PK={1:'진단 · IA 설계',2:'화면설계 · Figma 디자인',3:'MVP 개발 · 오픈',launch:T[6],entry:T[6],commerce:T[6],growth:T[6],allin:T[6]};
+const PKN={1:'PACKAGE 01 진단 & IA',2:'PACKAGE 02 화면설계 & Figma',3:'PACKAGE 03 MVP',launch:'Korea Launch (해외 브랜드)',entry:'KOREA ENTRY 한국 시장 진출 패키지',commerce:'KOREA COMMERCE 한국 판매 시작 패키지',growth:'KOREA GROWTH 한국 운영 · 성장 패키지',allin:'KOREA LAUNCH 올인원 패키지'};
 
 /* 대표님 상황 */
 const S=[
@@ -1039,11 +1053,15 @@ document.getElementById('sits').addEventListener('click',e=>{
   setType(s[3]);prepend(`지금 상황: ${s[0]} — ${s[1]}\n\n`);
   document.getElementById('request').scrollIntoView();f.ms.focus({preventScroll:true});
 });
-document.querySelectorAll('[data-pkg]').forEach(a=>a.addEventListener('click',()=>{setType(PK[a.dataset.pkg]);prepend(`관심 패키지: ${PKN[a.dataset.pkg]}\n\n`)}));
+document.querySelectorAll('[data-pkg]').forEach(a=>a.addEventListener('click',()=>{setType(PK[a.dataset.pkg]);if(a.dataset.lang)f.lg.value=a.dataset.lang;prepend(`관심 패키지: ${PKN[a.dataset.pkg]}\n\n`)}));
+/* 해외 브랜드 랜딩(global/)에서 넘어온 경우: ?pkg=4&lang=English#request */
+const QS=new URLSearchParams(location.search);
+const applyQS=()=>{const pk=QS.get('pkg'),lg=QS.get('lang');if(PK[pk]){setType(PK[pk]);prepend(`관심 패키지: ${PKN[pk]}\n\n`)}if(lg&&[...f.lg.options].some(o=>o.value===lg))f.lg.value=lg};
 document.getElementById('eGo').addEventListener('click',()=>{const t=calc();setType(t.tp);if(eFt.querySelector('input[value=app]').checked)setType(T[4]);if(!f.ms.value.includes('[예상 견적]'))f.ms.value=estText+f.ms.value});
 const KEY='bonda-request-draft';
-const val=()=>({nm:f.nm.value.trim(),ct:f.ct.value.trim(),bd:f.bd.value,dt:f.dt.value.trim(),ms:f.ms.value.trim(),tp:[...f.querySelectorAll('[name=tp]:checked')].map(i=>i.value)});
-try{const d=JSON.parse(localStorage.getItem(KEY)||'null');if(d){['nm','ct','bd','dt','ms'].forEach(k=>{if(d[k])f.elements[k].value=d[k]});(d.tp||[]).forEach(setType)}}catch(e){}
+const val=()=>({nm:f.nm.value.trim(),ct:f.ct.value.trim(),bd:f.bd.value,dt:f.dt.value.trim(),lg:f.lg.value,ms:f.ms.value.trim(),tp:[...f.querySelectorAll('[name=tp]:checked')].map(i=>i.value)});
+try{const d=JSON.parse(localStorage.getItem(KEY)||'null');if(d){['nm','ct','bd','dt','lg','ms'].forEach(k=>{if(d[k])f.elements[k].value=d[k]});(d.tp||[]).forEach(setType)}}catch(e){}
+applyQS();
 f.addEventListener('input',()=>{try{localStorage.setItem(KEY,JSON.stringify(val()))}catch(e){}});
 let body='';
 f.addEventListener('submit',async e=>{
@@ -1052,12 +1070,12 @@ f.addEventListener('submit',async e=>{
   if(!v.nm)miss.push('이름');if(!v.ct)miss.push('연락처');if(!v.tp.length)miss.push('맡기고 싶은 일');if(!v.ms)miss.push('내용');
   if(miss.length){err.textContent=miss.join(', ')+'을(를) 적어 주세요.';out.classList.remove('on');return}
   err.textContent='';
-  body=`안녕하세요, BONDA에 문의드립니다.\n\n이름: ${v.nm}\n연락처: ${v.ct}\n맡기고 싶은 일: ${v.tp.join(', ')}\n예산: ${v.bd||'미정'}\n희망 일정: ${v.dt||'미정'}\n\n${v.ms}`;
+  body=`안녕하세요, BONDA에 문의드립니다.\n\n이름: ${v.nm}\n연락처: ${v.ct}\n맡기고 싶은 일: ${v.tp.join(', ')}\n예산: ${v.bd||'미정'}\n희망 일정: ${v.dt||'미정'}\n상담 언어: ${v.lg}\n\n${v.ms}`;
   const btn=document.getElementById('send'),ok=document.getElementById('ok');
   btn.disabled=true;btn.textContent='보내는 중…';
   try{
     const r=await fetch('https://formsubmit.co/ajax/'+EMAIL,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},
-      body:JSON.stringify({_subject:`[BONDA 상담] ${v.nm} · ${v.tp[0]}`,_template:'table',_captcha:'false','이름':v.nm,'연락처':v.ct,'맡기고 싶은 일':v.tp.join(', '),'예산':v.bd||'미정','희망 일정':v.dt||'미정','내용':v.ms})});
+      body:JSON.stringify({_subject:`[BONDA 상담] ${v.nm} · ${v.tp[0]}`,_template:'table',_captcha:'false','이름':v.nm,'연락처':v.ct,'맡기고 싶은 일':v.tp.join(', '),'예산':v.bd||'미정','희망 일정':v.dt||'미정','상담 언어':v.lg,'내용':v.ms})});
     const j=await r.json().catch(()=>({}));
     if(!r.ok||String(j.success)==='false')throw new Error('fail');
     ok.hidden=false;out.classList.remove('on');f.reset();try{localStorage.removeItem(KEY)}catch(x){}
